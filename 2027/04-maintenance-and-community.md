@@ -13,8 +13,10 @@
 
 ## H5 Community building
 
-- Help one external application adopt the new interface and run its trial.
-- Work with a wallet maintainer and a collaborator from the selected chain.
+- Seek application, wallet, and target-chain delivery arrangements in M1–2.
+  Report which [conditions](05-delivery-plan.md#m2-decisions) are met.
+- Support integrations that pass their respective conditions, including the
+  external application trial, wallet release, and target-chain collaboration.
 - Publish client examples, a local test setup, and operator guidance.
 - Hold four office hours, one workshop, and one public presentation.
 - Publish nine monthly progress reports.
@@ -23,5 +25,6 @@
 ## Continued operation
 
 - Name maintainers and estimate ongoing costs for each component.
-- Application partners own hosting, operator coordination, and trial funds.
+- For trials that proceed, application partners own hosting, operator
+  coordination, and trial funds.
 - Fund continued operation or complete withdrawal and closure before support ends.

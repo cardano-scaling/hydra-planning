@@ -11,7 +11,9 @@
 | Bitcoin / Lightning | Another route for exchanging assets with Cardano | Later work; needs a separate settlement or payment-channel design |
 | Midnight, partner chains, EVM L2s | Possible future settlement targets | Record concrete partner interest; no delivery commitment |
 
-- Select **one additional L1** by M2. Neither Ethereum nor Ergo is a confirmed choice.
+- Assess candidates by M2. Select **one additional L1** only if the feasibility
+  conditions are met; otherwise publish the findings and stop the port.
+  Neither Ethereum nor Ergo is a confirmed choice.
 - Compare verification fees, transaction limits, dispute recovery, wallet support,
   implementation effort, and access to a technical collaborator.
 - Ergo's ledger similarity does not make Cardano scripts portable unchanged.
@@ -40,21 +42,24 @@
 - Keep one codebase and Cardano regression coverage. Update models and tests
   when shared protocol assumptions change.
 
-## Swap and wallet journey
+## Testnet swap workflow
 
 - A user funds the new-chain Head and requests its native asset/ADA quote.
 - One liquidity provider holds inventory in both Heads.
 - Linked hash time-locked contracts use the same secret. Each leg can pay its
   beneficiary or refund after its deadline. Assets stay on their backing chains.
 - Show amounts, fees, expiry, and recovery conditions before signing.
-- Provide a browser wallet connection. Explain any separate Head spending key
-  and its backup. The user supplies a Cardano receiving address and wallet.
+- Provide a scripted funding, swap, refund, and settlement flow with testnet accounts.
+  Explain any separate Head spending key and its backup. Use H3's shared client
+  for the Cardano side. A dedicated new-chain browser flow is stretch work.
 - Reuse the [Hydra router](https://github.com/cardano-scaling/hydra-lightning-router),
   [HTLC validator](https://github.com/cardano-scaling/htlc), and
   [invoice format](https://github.com/cardano-scaling/hydra-invoices) where compatible.
 - Compare the full port with a direct swap to an L1 contract. Occasional swaps
   may favour the simpler route; repeated activity may justify a second Head.
 - Include locked liquidity, rebalancing, hosting, and exit fees in the comparison.
+- Identify the Cardano activity the route could support and why the selected
+  workload benefits from a second Head. Portability alone does not justify proceeding.
 
 ## Recovery cases
 
@@ -72,5 +77,9 @@
 - Each Head needs an honest participant with state, keys, monitoring, and fee reserves.
 - Earlier [interoperability work](https://cardano-scaling.github.io/eutxo-l2-interop/close-out/index.html)
   settled disputes on one L1. Independent chains need a new recovery argument.
-- The M2 decision needs executable cost measurements, state-size limits, a
-  recovery argument, and an estimate that fits the H1 allocation.
+- Feasibility is capped at 1.5 engineer-months through M2. The decision needs
+  executable cost measurements, state-size limits, a recovery argument, a pilot
+  operating plan, and an estimate within the remaining 4.5 engineer-months.
+- The [M2 conditions](../05-delivery-plan.md#m2-decisions) govern further work.
+  A study recommending against the port can be complete while the port and pilot
+  remain undelivered.

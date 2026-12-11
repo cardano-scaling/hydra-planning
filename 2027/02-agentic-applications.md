@@ -2,14 +2,26 @@
 
 [Proposal](README.md) · [Wallets and delegated access](03-wallet-integration.md) · [Design detail](detail/agentic-applications.md)
 
-## Deliver
+## Software delivery
 
-- One application that buys a recurring service within a user-approved budget.
-- One provider, asset, and x402 payment method on Cardano.
 - A Hydra payment specification, client/server integration, and compatibility tests.
   Submit these upstream; acceptance depends on the maintainers.
-- Reuse the existing adapter, A2A interface, and Masumi's operating experience.
+- A policy signer, durable task/payment records, documentation, and failure tests.
+- Reuse the existing adapter, A2A interface, and
+  [published payment integration reports](detail/evidence-and-context.md#masumi).
 - Use H3's shared client for funding, submission, verification, and withdrawal.
+
+## External integration
+
+- Target one externally maintained application that buys a recurring service
+  within a user-approved budget, using one provider, asset, and x402 method on Cardano.
+- By M2, agree the service, pricing, integration responsibilities, recruitment
+  route, operators, and trial funding under the [delivery conditions](05-delivery-plan.md#m2-decisions).
+- Without that agreement, stop application-specific work. Continue only the
+  agreed milestones for reusable software and report the integration target as unmet.
+- Accept the software, external application integration, and trial separately.
+  Evidence for integration includes the application's released client code using
+  the payment and recovery workflow.
 
 ## Spending and recovery
 
@@ -24,7 +36,13 @@
 
 ## Trial
 
-- One external partner operates the application and its Heads.
+- If the M2 conditions are met, one external partner operates the application
+  and its Heads. Mainnet also requires the trial readiness checks.
 - Measure completed tasks, repeat use, and total costs against L1 and the
   partner's existing payment method.
-- Use the trial targets and readiness checks in the [delivery plan](05-delivery-plan.md).
+- Keep the target of ten repeat users as an early validation cohort. Assess whether
+  the task's cost or responsiveness justifies Head funding, operation, and recovery
+  against requirements agreed at M2.
+- Record whether the operator will continue at the measured cost. Recommend
+  continuation, changes, or stopping alongside the trial results.
+- Use the evidence windows and readiness checks in the [delivery plan](05-delivery-plan.md).

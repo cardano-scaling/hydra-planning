@@ -10,13 +10,22 @@
 - Delegating Head operation does not grant an agent permission to spend.
   H2's policy signer requires separate approval.
 
-## Deliver
+## Client software
 
 - A supported client workflow built from the existing delegated demonstration.
 - One shared Cardano client interface and library, used by the wallet and H2.
   H3 owns this delivery; H2 owns spending policy and payment records.
-- One released integration in an existing Cardano browser wallet.
 - An update to the existing Head-fund recognition proposal.
+
+## Wallet integration
+
+- Target one released integration in an existing Cardano browser wallet.
+- By M2, agree the interface, supported browser, review process, release route,
+  and integration responsibilities with a maintainer.
+- If these [conditions](05-delivery-plan.md#m2-decisions) are unmet, hold
+  wallet-specific work and continue the shared client. Report the wallet release as unmet.
+- Accept client software, wallet release, and usability results separately.
+  A pull request or reference extension records partial progress toward release.
 
 ## Client workflow
 

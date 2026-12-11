@@ -58,11 +58,17 @@
 - Before signing, show Head, network, assets, recipients, fees, and balance changes.
   A changed amount or recipient needs new approval.
 - For H2, show the funded account, provider, budget, expiry, and stop control.
-- H1 supplies the new-chain wallet integration. An Ethereum wallet cannot be
-  assumed to sign Cardano transactions.
+- H1 owns new-chain signing and transaction construction for its testnet scripts.
+  A dedicated browser flow is stretch work. An Ethereum wallet cannot be assumed
+  to sign Cardano transactions.
 
 ## Failure and release checks
 
+- Confirm the wallet maintainer's interface, review, release, and integration
+  commitments under the [M2 conditions](../05-delivery-plan.md#m2-decisions).
+  If absent, hold wallet-specific work and continue the shared client.
+- Track client software, external wallet release, and usability separately.
+  Report reference-client testing separately if the wallet release is blocked.
 - Disconnect a client while others transact. Reconcile its pending payments on return.
 - Fail a client endpoint while operators remain active. Reconnect through another
   endpoint for the same Head without creating duplicate payments.

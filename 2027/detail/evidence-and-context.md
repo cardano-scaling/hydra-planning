@@ -7,6 +7,14 @@ version and workload, not as forecasts for the proposed application.
 
 ## Prior Hydra delivery
 
+- The [2026 programme](https://dreptalk.com/t/io-hydra-d4acd6c7/) covered
+  performance, operations, ecosystem support, and maintenance/developer experience.
+  The tracker marks those four areas done as of 30 November 2026.
+- The [outcome and close-out report](https://cardano-scaling.github.io/hydra-updates/deliverables/kpi/)
+  is marked not started and due 30 January 2027. Its TVL, active-user, and transaction
+  measurements remain a 2026 obligation. Refresh the
+  [renewal scorecard](../README.md#building-on-2026-delivery) before submission;
+  use the report as baseline evidence when available.
 - The 2026 tracker records a ten-fold end-to-end throughput improvement and a
   Blockfrost-backed testnet lifecycle reduced from over an hour to about 13.5 minutes.
   Keep the workload and backend context when citing these figures.
@@ -17,6 +25,9 @@ version and workload, not as forecasts for the proposed application.
   [delegated demo](https://github.com/cardano-scaling/hydra/blob/168acbf347ab68138897a26c64be81a442e536ef/delegated-demo/README.md),
   [clients](https://github.com/cardano-scaling/hydra/blob/168acbf347ab68138897a26c64be81a442e536ef/docs/docs/clients.md).
 - Delivery records support execution capability. They do not establish paid adoption.
+- The [2027 additions](../README.md#building-on-2026-delivery) build on existing
+  demonstrations, libraries, and contracts. Shipped work and the outstanding 2026
+  close-out are excluded from new feature delivery; maintenance covers the new period.
 
 ## Masumi
 
@@ -49,5 +60,6 @@ version and workload, not as forecasts for the proposed application.
 ## Evidence still needed
 
 - A measured chain choice, affordable recovery, and a credible port estimate.
-- A recurring paid task, named application and wallet partners, and release commitments.
+- A recurring paid task, application and wallet delivery agreements, and release commitments
+  meeting the [M2 conditions](../05-delivery-plan.md#m2-decisions).
 - Complete task costs, repeat use, and willingness to continue after support ends.
