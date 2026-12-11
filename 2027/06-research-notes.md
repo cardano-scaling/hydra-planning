@@ -1,6 +1,6 @@
 # Source notes
 
-[Proposal](README.md)
+[Proposal](README.md) · [Evidence and context](detail/evidence-and-context.md)
 
 Baseline: 11 December 2026. Recheck versions before implementation.
 

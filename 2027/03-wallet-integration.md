@@ -1,6 +1,6 @@
 # H3 — Wallets and delegated Head access
 
-[Proposal](README.md) · [Agent applications](02-agentic-applications.md)
+[Proposal](README.md) · [Agent applications](02-agentic-applications.md) · [Design detail](detail/wallets-and-delegated-access.md)
 
 ## Delegated Head access
 

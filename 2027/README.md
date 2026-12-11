@@ -30,3 +30,4 @@ Draft outline · 11 December 2026
 - The new chain stays on testnets. The Cardano application targets a capped mainnet trial.
 - See the [delivery plan](05-delivery-plan.md) for milestones, budget, and targets.
 - See the [source notes](06-research-notes.md) for existing work to build on.
+- See [supporting detail](detail/README.md) for design choices and technical background.

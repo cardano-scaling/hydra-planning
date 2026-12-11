@@ -1,6 +1,6 @@
 # Delivery plan
 
-[Proposal](README.md)
+[Proposal](README.md) · [Operating detail](detail/operations-and-delivery.md)
 
 - Nine months with three engineers. Start date to be agreed.
 - Estimates and targets remain provisional until the month-2 review.

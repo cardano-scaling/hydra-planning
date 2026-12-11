@@ -1,6 +1,6 @@
 # H1 — Multi-chain Hydra
 
-[Proposal](README.md) · [Delivery plan](05-delivery-plan.md)
+[Proposal](README.md) · [Delivery plan](05-delivery-plan.md) · [Design detail](detail/multi-chain.md)
 
 ## Deliver
 
