@@ -1,6 +1,6 @@
 # H2 — Agent applications
 
-[Proposal](Hydra%20Proposal%202027.md) · [Wallet integration](03-wallet-integration.md)
+[Proposal](README.md) · [Wallets and delegated access](03-wallet-integration.md)
 
 ## Outcome
 
@@ -16,8 +16,8 @@ and service results. The user can stop further spending and withdraw the
 remaining balance.
 
 This workload plays to Hydra's strengths: many small payments between
-participants who have already funded a Head, each confirmed without waiting for
-blocks and with no per-payment L1 fee. Masumi has implemented this pattern
+accounts in a funded Head, each confirmed without waiting for blocks and with
+no per-payment L1 fee. Masumi has implemented this pattern
 (see below). H2 makes it reusable: a standard payment interface,
 user-approved budgets, and receipts that other agent platforms can adopt. The
 adapter's proposed two-user token swap informs the transaction design.
@@ -67,9 +67,11 @@ snapshot. Use H3's verification work where applicable.
 
 The funded output is a versioned specification, working client and server
 integration, and shared compatibility tests, submitted upstream. Upstream
-acceptance is an external dependency. The six engineer-month allocation covers
-this one payment path, spending controls, and recovery. AP2 authorisation,
-additional transfer methods, and other payment standards are separate extensions.
+acceptance is an external dependency. The **4.5 engineer-month** allocation covers
+this one payment path, spending controls, recovery, and one external application
+over nine months, reusing H3's shared delegated Head client interface.
+AP2 authorisation, additional transfer methods, and other payment standards
+are separate extensions.
 
 ## Application design
 
@@ -79,7 +81,8 @@ flowchart TB
     User --> Agent["Agent: requests paid tasks"]
     Agent --> Adapter["Adapter: requests, limits and durable task records"]
     Adapter <-->|"Check and sign each payment"| Signer
-    Adapter <-->|"Submit and confirm"| Head["Cardano Hydra Head"]
+    Adapter <-->|"Submit and verify"| Client["Shared delegated Head client"]
+    Client <-->|"Client API and confirmation evidence"| Head["Operator-run Cardano Hydra Head"]
     Adapter <-->|"x402 payment request, price and result"| Service["Paid service"]
     Head --> Receipt["Receipt: payment and service status"]
     Service --> Receipt
@@ -91,6 +94,14 @@ signing process. The agent receives access to payment operations, while the
 signer keeps the spending key outside the model and its messages. The main
 wallet funds the account; the application explains its ownership, backup,
 and recovery.
+
+H2 uses the [delegated Head workflow](03-wallet-integration.md#delegated-head-access)
+for funding, transaction submission, confirmation, reconnection, and withdrawal.
+The application acts as a transaction client; operators retain snapshot-signing
+and dispute responsibilities. H3 owns the shared interface and verification
+library. H2 adds the policy signer, budget accounting, and service-task lifecycle.
+A person can use the same interface with individual wallet approvals, without
+granting an agent spending authority.
 
 The signer checks permitted recipients, asset identifiers, price per request,
 total spend, fees, and expiry. A small account balance bounds exposure if the
@@ -142,14 +153,21 @@ out of the public application API.
 | Period | Delivery | Evidence |
 | --- | --- | --- |
 | M1–2 | Select the task, partner, asset, and x402 transfer method; specify the Hydra option, authorisation, and recovery | Documented user need, partner status, cost baseline, versioned interface draft, and reviewed signer design |
-| M3–6 | Working Cardano testnet application and x402 client/server integration | User funds an account, approves a budget, completes repeated paid tasks, cancels, and withdraws; compatibility, restart, and overspending tests |
-| M7–9 | Independent review, external integration, and mainnet preparation | Review fixes, second client exercising the same API, withdrawal rehearsal, and readiness record |
-| M10–12 | Capped mainnet trial and supported adapter release | Eight-week usage record, repeat-user evidence, incidents, costs, and continuation or closure plan |
+| M3–5 | Working Cardano testnet application and x402 client/server integration using the shared delegated client | User funds an account, approves a budget, completes repeated paid tasks, cancels, and withdraws; compatibility, restart, and overspending tests |
+| M6–7 | Independent review, external integration, and mainnet preparation | Review fixes, compatibility tests with the reference clients, delegated-access failure tests, withdrawal rehearsal, and readiness record |
+| M8–9 | Capped mainnet trial and supported adapter release | Six-week usage record, repeat-user evidence, incidents, costs, and continuation or completed closure |
 
 H2's working application can use the H3 development integration while the
 wallet maintainer completes its release. Public wallet adoption is measured
 separately. A combined agent-driven cross-chain application is future work;
 neither H1 nor H2 depends on it.
+
+The nine-month commitment covers one external application using the released
+interface. A second external application is a stretch target, pursued only if
+the core deliveries and support fit the allocation. Start the reviewed trial at
+the beginning of M8 to leave six consecutive weeks for paid use and time for
+withdrawal and closure within M9. A delay shortens the evidence window and must
+be reported; the readiness requirements still apply.
 
 Two follow-on opportunities build on this work, outside the base commitment.
 The one-hop HTLC coordination built for H1 could also connect two Cardano Heads
@@ -185,11 +203,12 @@ testnet application and report the mainnet target as unmet.
 
 Before real-value use, require:
 
-- Independent review of the new payment, signing, and recovery paths, with
-  blocking findings resolved.
+- Independent review of the new payment, signing, shared client, and recovery
+  paths, with blocking findings resolved.
 - Written per-user and total funding caps, approved by the trial owner, plus
   fee reserves and clear consent from participating users.
-- A completed budget-revocation, outage, and withdrawal rehearsal.
+- Completed budget-revocation, client-disconnection, operator-outage, and
+  withdrawal rehearsals.
 - A named operator response process, supported versions, and a funded end date
   or continuation agreement.
 
@@ -205,7 +224,7 @@ signing effort, agent costs, and normal and disrupted completion times. Report
 the usage level at which Hydra becomes worthwhile, if one is observed.
 
 The target is one externally operated application using the 2027 payment
-integration and completing paid tasks in each of eight consecutive weeks, with
+integration and completing paid tasks in each of six consecutive weeks, with
 at least ten consenting users completing tasks in four separate weeks during
 that period. Count people through the consenting trial cohort, not wallet
 addresses. Report new and returning users against the M1 baseline, and identify

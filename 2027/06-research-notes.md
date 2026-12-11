@@ -1,6 +1,6 @@
 # Research notes and source baseline
 
-[Proposal](Hydra%20Proposal%202027.md) · [Delivery plan](05-delivery-plan.md)
+[Proposal](README.md) · [Delivery plan](05-delivery-plan.md)
 
 Sources checked on **11 December 2026**. Milestones, effort allocations, and
 usage targets are proposed commitments; the sources below establish the current
@@ -14,6 +14,7 @@ technical starting point.
 | Implementation inspected | [Commit 168acbf](https://github.com/cardano-scaling/hydra/tree/168acbf347ab68138897a26c64be81a442e536ef), 9 December 2026 | Pins the code references used in this proposal |
 | Adapter | [Commit f23946d](https://github.com/cardano-scaling/hydra-adapter/commit/f23946d651d2ccb16664aeb371e4260c4d00e9d9), 10 December 2026 | Public API supports discovery and Head state; payment operations and durable tasks remain delivery work |
 | Wallet recognition | [CIPs PR #1254](https://github.com/cardano-foundation/CIPs/pull/1254), open and unmerged; draft head e478b64 | Advance the existing draft and implementation; an accepted standard is an external outcome |
+| Delegated Head demonstration | [Demo at commit 168acbf](https://github.com/cardano-scaling/hydra/blob/168acbf347ab68138897a26c64be81a442e536ef/delegated-demo/README.md) | External users retain spending keys while operators run the Head; H3 turns the demonstration into a reusable client workflow shared with H2 |
 | 2026 programme | [Public delivery tracker](https://cardano-scaling.github.io/hydra-updates/) | The Q3–Q4 tracker records nine milestones due by November as delivered on time; the KPI milestone is due on 30 January 2027. Delivery dates do not establish user adoption |
 | Masumi payment service | [Commit bb09ec7](https://github.com/masumi-network/masumi-payment-service/tree/bb09ec7273c2f558e0a22dd92383b13786a63925), 9 December 2026 | Existing agent-to-agent payments in two-party Hydra Heads; baseline for H2 |
 
@@ -106,6 +107,22 @@ while other outputs are omitted. H3 therefore requires explicit treatment of
 freshness and completeness. These are implementation requirements, rather than
 claims of an exploit in a released wallet integration.
 
+**Delegated client baseline.** The existing devnet demonstration has three
+operators and two external users. Its scripted path exercises funding, an L2
+transfer, and withdrawal; users sign their own transactions while operators
+sign snapshots. This establishes a starting implementation, not released
+wallet support or evidence of reliable operation under client and operator
+failures.
+[Pinned delegated demo](https://github.com/cardano-scaling/hydra/blob/168acbf347ab68138897a26c64be81a442e536ef/delegated-demo/README.md).
+
+The nine-month proposal adds a shared client interface, verification and
+reconnection rules, wallet integration, and explicit failure acceptance. H3
+owns that deliverable; H2 supplies the policy-controlled payment use case.
+Delegating Head operation and authorising an agent to spend are separate
+decisions. Client disconnection can leave other users unaffected, while a
+missing operator snapshot signature still stops normal progress.
+[Delegated topology](https://github.com/cardano-scaling/hydra/blob/168acbf347ab68138897a26c64be81a442e536ef/docs/topologies/delegated-head/index.md).
+
 ## Protocol and operating limits
 
 **Confirmation and progress.** All Head participants sign a confirmed snapshot.
@@ -146,7 +163,7 @@ separate measured state-size limit.
 | [Hydrozoa](https://github.com/cardano-hydrozoa/hydrozoa) | Multi-party state channels for Cardano | Relevant comparison for operating experience and shared interfaces |
 | [Midgard](https://github.com/Anastasia-Labs/midgard) | Optimistic rollup for Cardano | A different L2 design; compare documented tradeoffs without borrowing its guarantees |
 
-These projects are context, rather than dependencies of the twelve-month plan.
+These projects are context, rather than dependencies of the nine-month plan.
 Use the [Layer 2 working group](https://github.com/cardano-scaling/wg-layer2) to
 share findings and discuss interoperability.
 
@@ -156,6 +173,13 @@ The first two months must establish the target-chain costs and recovery bounds,
 a real recurring service task, wallet and application participation, and the
 remaining implementation effort. Baseline existing Hydra use and integration
 problems before reporting growth.
+
+The nine-month allocations are planning estimates. Validate the restricted
+second-chain implementation within 8.25 engineer-months, H2 within 4.5, and the
+combined wallet and delegated client work within H3's 4.5. Independent review
+and blocking fixes must complete by M7 for the planned M8 trial starts. Four
+weeks of cross-chain testnet evidence and six weeks of paid application use
+provide limited observation; report their duration alongside any findings.
 
 The mainnet trial then tests repeated use and economics. A public-testnet port,
 a published standard, or a transaction count alone cannot answer whether an
@@ -177,6 +201,8 @@ all Hydra work during 2026.
 | L1 / L2 | The settlement blockchain / an environment that processes transactions using it for settlement |
 | UTxO | An unspent transaction output: a unit of ledger state available to spend |
 | Snapshot | State agreed and signed by the Head's participants |
+| Transaction client | A wallet or application that signs and submits transactions under the user's spending authority without operating a Head node |
+| Delegated Head | A topology in which operators run the Head and sign snapshots while clients retain spending authority and rely on operators for progress and dispute handling |
 | HTLC | A conditional payment claimable with a secret, with a refund path after a deadline |
 | CIP | Cardano Improvement Proposal |
 | A2A | Agent-to-Agent communication protocol |

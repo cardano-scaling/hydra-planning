@@ -2,32 +2,33 @@
 
 **Status: Draft**
 
-*Multi-chain Hydra, payments for agent applications, and wallets people can use.*
+*Multi-chain Hydra, agent payments, and delegated Head access from everyday wallets.*
 
 Draft · 11 December 2026
 
 | Funding scope | Proposal |
 | --- | --- |
-| Duration | 12 months, with a six-month progress review |
+| Duration | 9 months, with a six-month progress review |
 | Team | Three engineers |
-| Capacity | 36 engineer-months, including maintenance and community work |
+| Capacity | 27 engineer-months, including maintenance and community work |
 | Funding amount | Pending final costing; see the [budget](05-delivery-plan.md#capacity-and-budget) |
 
 ## What we propose
 
-We propose a year of work that takes Hydra beyond Cardano and makes it a
+We propose nine months of work that takes Hydra beyond Cardano and makes it a
 practical way for agents to pay for services. Hydra will run on one additional
 blockchain and exchange assets with Cardano without issuing wrapped tokens.
 On Cardano, an agent will buy a service repeatedly within a budget its user
-approves once. The user will see, control, and recover those funds in a wallet
-they already use.
+approves once. Users will interact as transaction senders and signers through
+a wallet or application, while operators run the Head. They will see their
+funds, control spending, and follow withdrawal in a wallet they already use.
 
 A Hydra Head is a shared transaction environment backed by a blockchain. Its
-participants agree on transactions inside the Head, then settle the resulting
-balances on the backing chain. It suits applications in which a known set of
-participants transact often. Each transaction is confirmed inside the Head
-without waiting for blocks. L1 fees apply to opening, funding, withdrawing, and
-closing, rather than to every transaction.
+participants operate nodes, agree on transactions inside the Head, then settle
+the resulting balances on the backing chain. Application users can hold spending
+keys without joining that operator group. Each transaction is confirmed inside
+the Head without waiting for blocks. L1 fees apply to opening, funding,
+withdrawing, and closing, rather than to every transaction.
 
 By the end of the programme, we aim to deliver:
 
@@ -38,6 +39,10 @@ By the end of the programme, we aim to deliver:
   user-approved budget, using the open x402 payment standard, with receipts,
   spending controls, and recovery after interruptions. A partner runs a small
   Cardano mainnet trial with capped funds.
+- **Delegated Head access:** a reusable client interface for funding, signing,
+  submitting, verifying, and withdrawing without running a Head node. Users
+  can disconnect while other clients continue transacting. H3 owns this
+  shared deliverable, used by the wallet and H2's agent application.
 - **A wallet integration:** users of an existing Cardano browser wallet can see
   their Head funds, approve spending, and follow withdrawals.
 - **Continued core support:** maintained releases, reliable upgrade and recovery
@@ -95,8 +100,18 @@ controls, recovery, and wallet support. The existing x402 Cardano scheme settles
 on L1. Our work adds an explicitly identified Head, verified confirmation
 evidence, and tests that independent clients and services can run. We will
 contribute the specification and implementation upstream and demonstrate them
-in two external applications.
+in one external application, with a second integration as a stretch target.
 [x402 Cardano scheme](https://github.com/coinbase/x402/blob/0e6e8c55d86b4f14234fb6e49a4052074fb93e57/specs/schemes/exact/scheme_exact_cardano.md).
+
+**Delegated Head access separates application use from operation.** A stable
+group of operators can serve users who connect only when they need to transact.
+Users retain spending authority; operators sign snapshots and handle settlement
+and disputes. We will turn the existing delegated demonstration into a supported
+client workflow, with verified confirmation, reconnection, and withdrawal tests.
+The same interface supports individual wallet approvals and H2's separately
+authorised policy signer. Delegating Head operation does not itself grant an
+agent permission to spend.
+[Delegated demo](https://github.com/cardano-scaling/hydra/blob/168acbf347ab68138897a26c64be81a442e536ef/delegated-demo/README.md).
 
 **Wallet support makes these applications usable.** Users need to see where their
 money is, what they have authorised, and how to leave. Integration support then
@@ -128,28 +143,32 @@ findings and seek compatible interfaces through the Layer 2 working group.
 
 ## Work and milestones
 
-| Workstream | By month 6 | By month 12 |
+| Workstream | By month 6 | By month 9 |
 | --- | --- | --- |
-| **[H1 — Multi-chain](01-multi-chain.md)** | Selected chain; measured verification costs; restricted Head lifecycle on a development network, including contested closure | Reviewed second-chain release, wallet entry path, and one asset-pair swap with refund and recovery tests; eight weeks on public testnets |
-| **[H2 — Agent applications](02-agentic-applications.md)** | Repeated paid-service task on Cardano testnet, with enforced budgets, receipts, and restart recovery | Reusable adapter release and partner-run mainnet trial, subject to readiness review; evidence of repeated paid use |
-| **[H3 — Wallet integration](03-wallet-integration.md)** | Updated recognition proposal, verification library, and tested development-wallet journey | One existing browser-wallet integration covering balances, signing, and withdrawal; release and user-test evidence |
-| **[H4 — Maintenance](04-maintenance-and-community.md#h4-maintenance)** | Supported releases, issue response, compatibility work, and recovery tests throughout | Continued support, current specification, and a costed maintenance plan for 2028 |
-| **[H5 — Community building](04-maintenance-and-community.md#h5-community-building)** | Application and wallet partners; practical examples and integration sessions | Two external application integrations, six office hours, two workshops, and published adoption findings |
+| **[H1 — Multi-chain](01-multi-chain.md)** | Selected chain; measured verification costs; restricted Head lifecycle including contested closure; swap prototype | Reviewed second-chain release, minimal wallet entry, and one asset-pair route with refund and recovery tests; four weeks on public testnets |
+| **[H2 — Agent applications](02-agentic-applications.md)** | Repeated paid-service task on Cardano testnet, with enforced budgets, receipts, and restart recovery | Reusable adapter release and six-week partner-run mainnet trial, subject to readiness review; evidence of repeated paid use |
+| **[H3 — Wallets and delegated Head access](03-wallet-integration.md)** | Updated recognition proposal, shared client and verification libraries, and tested development-wallet journey | One existing browser-wallet integration and shared client release; verified signing, submission, withdrawal, and disconnect/recovery tests |
+| **[H4 — Maintenance](04-maintenance-and-community.md#h4-maintenance)** | Supported releases, issue response, compatibility work, recovery tests, and proposed maintenance owners and costs | Continued support, current specification, three recovery drills, and funded continuation or completed trial closure |
+| **[H5 — Community building](04-maintenance-and-community.md#h5-community-building)** | Application and wallet partners; practical examples, workshop, and integration sessions | One external application integration, four office hours, one workshop, one presentation, nine reports, and adoption findings |
 
-The first two months settle the chain, application workflow, wallet interface,
-and cost estimates. Months 3–6 build the foundations. Cross-chain swaps,
-independent review, and releases follow in the second half.
+The first two months settle the chain, application workflow, shared client and
+wallet interfaces, and cost estimates. Months 3–5 build the foundations.
+Integration, independent review, and fixes run through months 6–7. Reviewed
+trials start in month 8, with releases, evidence, and continuation or closure
+completed by month 9.
 
-The recommended term is twelve months. A separately funded six-month phase would
-deliver the foundations above, using 18 engineer-months; it would need a funded
-continuation to deliver the reviewed releases and sustained trials.
+The recommended term is nine months. A separately funded six-month phase would
+use 18 engineer-months and need a funded three-month continuation for the final
+releases and trials. The shorter scope concentrates on one external application
+and bounded observation periods; a second application is a stretch target.
+The [delivery plan](05-delivery-plan.md) records the allocations and scope limits.
 
 ## Team and delivery foundation
 
 Three engineers will share protocol and chain work, application integration,
-wallet support, maintenance, and community duties. The plan reserves nine
-engineer-months for maintenance and three for unexpected work. Specialist
-security review is a separate budget item.
+wallet and delegated-client support, maintenance, and community duties. The plan
+reserves 6.75 engineer-months for maintenance and 1.5 for unexpected work.
+Specialist security review is a separate budget item.
 
 Hydra enters this programme with a strong public delivery record. The Q3–Q4
 2026 tracker records all nine milestones due by November as delivered on or
@@ -176,30 +195,38 @@ wallet recognition draft.
 [playground runtime](https://github.com/cardano-scaling/hydra/blob/168acbf347ab68138897a26c64be81a442e536ef/docs/docs/dev/head-playground-runtime.mdx).
 
 The scope covers one additional chain, one native asset pair, one payment
-workflow, and one browser wallet. The first new-chain release supports two
-participants and returns funds to L1 through Head closure. Application partners
+workflow, one shared delegated client interface on Cardano, and one browser
+wallet. The first new-chain release supports two participants and returns funds
+to L1 through Head closure. Application partners
 operate their deployments. The team supplies software, integration help, and
 test deployments; a commercial Head hosting service is outside the funded work.
 
 ## Acceptance, partners, and continued operation
 
 Success means more than releasing code. The targets include a reproducible
-cross-chain route, a released wallet integration, two external application
-integrations using the 2027 releases, and one application serving paid tasks
-over eight consecutive weeks. Within that trial, at least ten users should
-return in four separate weeks. Existing deployments form the baseline; one of
-the two application teams should be new to Hydra. Test transactions, team
+cross-chain route, a released wallet and delegated client integration, and one
+external application using the 2027 releases to serve paid tasks over six
+consecutive weeks. Within that trial, at least ten users should return in four
+separate weeks. Existing deployments form the baseline. A second application,
+preferably from a team new to Hydra, is a stretch target. Test transactions, team
 activity, and subsidised use will be reported separately from independent paid
 use.
 
+Delegated-access acceptance separately exercises at least three independently
+keyed transaction clients and two operators. It covers funding, signing,
+submission, verified confirmation, withdrawal, disconnected clients, endpoint
+failure, and operator-led recovery. Engineering test accounts do not count
+toward the independent paid-use target.
+
 The mainnet trial uses the existing Cardano implementation. It starts only after
-review of the payment and signing changes, capped funding, a withdrawal rehearsal,
-and an agreed operator response procedure. The new chain remains on testnets
+review of the payment, signing, and delegated client changes, capped funding,
+a withdrawal rehearsal, and an agreed operator response procedure. The new chain remains on testnets
 during this programme.
 
 Application operators remain part of the trust model. Normal Head progress
 requires all participants to sign; recovery requires an equipped, honest
-participant able to act within the dispute period. Users receive clear
+participant able to act within the dispute period. A user's spending key alone
+does not grant independent closure or contest rights. Users receive clear
 information about those conditions and expected withdrawal times.
 [Delegated Head model](https://github.com/cardano-scaling/hydra/blob/168acbf347ab68138897a26c64be81a442e536ef/docs/topologies/delegated-head/index.md).
 
@@ -207,9 +234,9 @@ We will seek a paid-service application partner, an existing wallet maintainer,
 and a target-chain collaborator. Masumi's existing integration makes it a lead
 candidate for the application trial. Partner commitments are not confirmed in
 this draft, and their participation and release schedules remain external
-dependencies. By month 9, each new component will have a proposed maintenance
-owner and cost, and each trial will have either a continuation plan or a funded
-route to closure.
+dependencies. By month 6, each new component will have a proposed maintenance
+owner and cost. By month 9, each trial will have funded continuation or completed
+withdrawal and closure within the programme.
 
 The [delivery plan](05-delivery-plan.md) sets out the resource allocation,
 acceptance evidence, dependencies, and response to delays. The

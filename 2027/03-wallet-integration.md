@@ -1,18 +1,20 @@
-# H3 — Wallet integration
+# H3 — Wallet integration and delegated Head access
 
-[Proposal](Hydra%20Proposal%202027.md) · [Agent applications](02-agentic-applications.md)
+[Proposal](README.md) · [Agent applications](02-agentic-applications.md)
 
 ## Outcome
 
 Users of one existing Cardano browser wallet can see funds held in a Head,
-approve application spending, and follow the return of funds to L1. The same
-wallet supports the Cardano side of the cross-chain route.
+sign and submit transactions, and follow the return of funds to L1 without
+running a Head node. Deliver a reusable delegated Head client interface shared
+by this wallet journey and H2's agent application. The same wallet supports the
+Cardano side of the cross-chain route.
 
 The first release covers one browser-wallet integration, the supported Hydra
-version, and the small Heads used by the application trials. H3 has **four
-engineer-months** for the proof interface, verification library, integration
-contribution, and user testing. Work with the wallet maintainer on review and
-release; a new general-purpose wallet is outside this allocation.
+version, and the small Heads used by the application trial. H3 has **4.5
+engineer-months** over the nine-month programme for the shared client interface,
+proof verification, wallet contribution, and user testing. Build on existing
+client libraries and work with the wallet maintainer on review and release.
 
 ## Existing work and partner agreement
 
@@ -32,6 +34,58 @@ By month 2, seek a named wallet maintainer, an agreed contribution, supported
 browser, and review slot. Record which work the Hydra team supplies and which
 work the wallet team accepts. Their contribution is a dependency to confirm,
 rather than additional staffing assumed in the budget.
+
+## Delegated Head access
+
+Make the transaction client a supported role. A person can use a wallet to
+authorise individual transactions; an application can use H2's policy signer
+for an approved spending budget. Neither client needs to run a Hydra node or
+hold the keys used to sign snapshots.
+
+| Role | Responsibility |
+| --- | --- |
+| Transaction client | Retains spending authority, checks transaction effects, signs and submits payments, and verifies confirmation evidence |
+| Head operators | Run the nodes, validate transactions, sign snapshots, monitor L1, and carry out settlement and dispute handling |
+| Application endpoint | Exposes the agreed client operations with authentication and request limits; keeps node administration separate |
+
+The existing delegated demonstration has three operators and two external users
+who deposit, transact, and withdraw using their own spending keys. The funded
+addition is a versioned client interface, wallet integration, and tested recovery
+process built from that starting point.
+[Delegated demo](https://github.com/cardano-scaling/hydra/blob/168acbf347ab68138897a26c64be81a442e536ef/delegated-demo/README.md),
+[delegated topology](https://github.com/cardano-scaling/hydra/blob/168acbf347ab68138897a26c64be81a442e536ef/docs/topologies/delegated-head/index.md).
+
+The shared workflow covers:
+
+1. Connect to a user-approved Head descriptor, identify its operators and
+   network, and explain its funding and recovery conditions.
+2. Deposit through the supported process and wait for confirmed availability;
+   query funds with the verification rules below.
+3. Build or inspect a transaction, bind the request to the intended Head and
+   network, sign under the user's authority, and submit through the client API.
+4. Distinguish submission from snapshot confirmation and L1 settlement. Persist
+   transaction references and reconcile pending outcomes after a disconnect
+   before constructing a replacement payment.
+5. Stop new spending, reconcile outstanding transactions, request withdrawal,
+   and follow cooperative withdrawal or operator-led closure through to L1.
+
+Delegating Head operation leaves spending decisions with the transaction
+client. Delegating spending to H2's policy signer is a separate authorisation.
+The wallet must explain which authority the user has granted in each case.
+
+Clients may disconnect without halting other users. Normal Head progress still
+requires every operator's snapshot signature, and dispute protection requires
+an honest operator with the keys, state, monitoring, and fee reserves to act in
+time. A spending key or verified balance alone does not provide independent
+closure or contest rights. Switching an API endpoint cannot bypass a stalled
+snapshot signer.
+
+The H3 owner is accountable for the shared client release and delegated-access
+acceptance. H2 integrates that interface and owns payment policy, task records,
+and service receipts. Record shared work once in the relevant allocation.
+The first release covers the existing Cardano backend and bounded Head sizes;
+a hosting platform, additional client-language implementations, and new
+protocol recovery rights require separate scope.
 
 ## Recognition and signing
 
@@ -119,11 +173,23 @@ An Ethereum wallet cannot be assumed to sign Cardano transactions.
 
 | Period | Delivery | Evidence |
 | --- | --- | --- |
-| M1–2 | Maintainer agreement sought; recognition and signing scope defined | Partner status, contribution plan, supported versions, and interface design |
+| M1–2 | Maintainer agreement sought; shared client, recognition, and signing scope defined | Partner status, contribution plan, supported versions, operator responsibilities, and interface design |
 | M3–4 | Early balance and approval prototype | At least five observed user sessions; recorded misunderstandings and changes |
-| M3–6 | Verification library, proof interface, and development integration | Real deposit, payment, and withdrawal journey; positive and adversarial test vectors |
-| M7–9 | Integration in the selected wallet and trial preparation | Maintainer review; tests against two separately configured deployments; at least eight of ten observed users complete the journey without developer help |
-| M10–12 | Release support and application-trial fixes | Public wallet release evidence, integration guide, compatibility results, and follow-up user feedback |
+| M3–5 | Shared client and verification libraries, proof interface, and development integration | Real deposit, payment, and withdrawal journey with client-held spending keys; positive and adversarial test vectors |
+| M6–7 | Integration in the selected wallet, independent review, and trial preparation | Maintainer review; delegated-access failure tests; tests against two separately configured deployments; at least eight of ten observed users complete the journey without developer help |
+| M8–9 | Shared client release, wallet release support, and application-trial fixes | Public wallet release evidence, versioned client API and examples, compatibility results, and follow-up user feedback |
+
+Delegated-access acceptance uses at least three independently keyed transaction
+clients and two Head operators. These are engineering test roles; they do not
+count as independent users in the adoption scorecard.
+
+| Scenario | Required evidence |
+| --- | --- |
+| Client participation | Each client funds, signs, submits, verifies a payment, and withdraws without receiving operator keys or node administration access |
+| One client disconnects | The other clients continue transacting; the returning client reconciles its state and pending payments |
+| Client endpoint is unavailable | A client reconnects through another endpoint for the same Head, verifies evidence, and avoids a duplicate payment while the operators remain active |
+| An operator stops signing | The client reports stalled progress; equipped operators demonstrate recovery and return of funds under the stated dispute assumptions |
+| Evidence is stale or invalid | The client rejects invalid evidence, identifies known regressions, and shows uncertainty when freshness cannot be established |
 
 Use development builds while the upstream release is being reviewed. A reference
 extension, an open pull request, and a released wallet integration are different

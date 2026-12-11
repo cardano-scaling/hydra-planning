@@ -1,6 +1,6 @@
 # H1 — Multi-chain Hydra
 
-[Proposal](Hydra%20Proposal%202027.md) · [Delivery plan](05-delivery-plan.md)
+[Proposal](README.md) · [Delivery plan](05-delivery-plan.md)
 
 ## Outcome and value
 
@@ -83,7 +83,7 @@ implementation effort, wallet support, and access to a technical collaborator.
 | --- | --- | --- |
 | Ethereum L1 | Established contract tooling; tests Hydra against an account-based settlement system | First executable verification and escrow experiment |
 | Ergo | Its extended UTxO model offers a useful comparison for output and settlement rules | Compare design and cost; alternative implementation candidate |
-| Bitcoin / Lightning | Relevant to asset exchange with Cardano. Hydra's current snapshot and commitment verification cannot be ported unchanged; a Bitcoin settlement design or Lightning route would require separate work | Discuss as an alternative swap route; excluded from this year's implementation |
+| Bitcoin / Lightning | Relevant to asset exchange with Cardano. Hydra's current snapshot and commitment verification cannot be ported unchanged; a Bitcoin settlement design or Lightning route would require separate work | Discuss as an alternative swap route; excluded from this programme's implementation |
 | Midnight, partner chains, or EVM L2s | Could provide later settlement targets, each with different capabilities and trust assumptions | Record concrete collaborator proposals; commit to only one additional L1 |
 
 The existing [Hydra lightning router](https://github.com/cardano-scaling/hydra-lightning-router)
@@ -126,9 +126,13 @@ scope or funding.
 
 ## Scope for a three-engineer team
 
-H1 has **12 engineer-months**. The initial release supports two Head participants,
-the target chain's native asset, and a bounded set of ownership and HTLC outputs.
-The cross-chain route uses that asset and ADA, one intermediary, and one hop.
+H1 has **8.25 engineer-months** over the nine-month programme. The initial release
+supports two Head participants, the target chain's native asset, and a bounded
+set of ownership and HTLC outputs.
+The cross-chain route uses that asset and ADA, one configured intermediary,
+and one hop. Deliver one reproducible testnet route with a minimal browser entry
+flow; quote aggregation, automated liquidity management, and an operator
+dashboard are outside this allocation. Reuse H3's Cardano client and wallet work.
 
 The required lifecycle is open, fund, transact, close, contest, and settle.
 Users fund the new Head at the start of a session and can recover their balances
@@ -142,7 +146,9 @@ code to reuse. The playground substitutes symbolic cryptography and simulates
 the chain and network; it does not exercise real settlement contracts or durable
 node operation. The port therefore still needs chain integration, a restricted
 ledger, contracts, cryptographic verification, and recovery tests. The month-2
-experiments test whether that work fits the 12 engineer-month allocation.
+experiments test whether that work fits the 8.25 engineer-month allocation.
+The estimate must cover the complete lifecycle and review fixes; a shorter
+programme does not remove the settlement or recovery requirements.
 [Simple ledger](https://github.com/cardano-scaling/hydra/blob/168acbf347ab68138897a26c64be81a442e536ef/hydra-node/src/Hydra/Ledger/Simple.hs),
 [playground runtime](https://github.com/cardano-scaling/hydra/blob/168acbf347ab68138897a26c64be81a442e536ef/docs/docs/dev/head-playground-runtime.mdx).
 
@@ -190,9 +196,15 @@ integration; H3 supplies the Cardano wallet work and reviews the shared experien
 | Period | Delivery | Evidence |
 | --- | --- | --- |
 | M1–2 | Chain selection and restricted protocol design | Executable experiments, costs, recovery argument, wallet flow, and work estimate |
-| M3–6 | Node-driven Head lifecycle on a local development network | Two participants fund, transact, close, contest an old state, and settle; restart and rollback tests |
-| M7–9 | HTLC settlement, cross-chain coordination, and wallet entry; independent review | Successful swaps and failure tests, browser journey, review findings and fixes |
-| M10–12 | Reviewed public-testnet release and at least eight weeks of observation | Reproducible deployment, swap/refund records, recovery drills, costs, and maintenance plan |
+| M3–5 | Node-driven Head lifecycle on a local development network | Two participants fund, transact, close, contest an old state, and settle; restart and rollback tests |
+| M5–7 | HTLC settlement, cross-chain coordination, and wallet entry; independent review in M6–7 | Successful swaps and failure tests, browser journey, review findings and fixes |
+| M8–9 | Reviewed public-testnet release and at least four consecutive weeks of observation | Reproducible deployment, swap/refund records, recovery drills, costs, and maintenance or closure evidence |
+
+The nine-month plan limits public-testnet observation to four weeks of required
+evidence. Complete the review and blocking fixes by M7, and begin the pilot in
+M8 with time reserved for recovery and closure by M9. Longer observation and
+additional routes require follow-on capacity. Report any missed observation
+target explicitly if implementation or review takes longer.
 
 Choose a supported public testnet when the implementation is ready. Testnet
 availability and lifecycle must be checked then.
