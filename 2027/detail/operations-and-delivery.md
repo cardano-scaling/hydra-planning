@@ -44,7 +44,9 @@
   of rule enforcement, tests with altered ledger rules, and remaining operator assumptions.
   Distinguish detection by a client from enforceable recovery through the protocol.
 - Review H4's wallet specification and PoC for balance presentation, signing consent,
-  evidence handling, pending movements, and withdrawal.
+  evidence handling, pending movements, and withdrawal. Include the tentative
+  wallet/application boundary, deposits initiated from the wallet using H3's
+  discovery information, and any metadata required to rediscover funds.
 - Publish reproducible results for H2's spending and recovery acceptance checks:
   concurrent requests, duplicate requests, restarts with pending payments,
   stopping new spending, and withdrawal of remaining funds.
@@ -61,6 +63,13 @@
   Check that the PoC implements the proposed wallet behaviour and interfaces;
   shared-client tests alone do not demonstrate that. Record production wallet
   adoption as an additional outcome.
+- Test a fresh wallet installation or restoration with funds already in two
+  Heads, including funds received without the user's own L1 deposit. Record
+  discovery from keys and public data separately from recovery using documented
+  metadata restoration or import. Publish the required data and remaining limits.
+- Compare deposit initiation from the wallet and from an application, using
+  H3's shared operations. Refine the discovery interaction and division of
+  responsibilities from the PoC and user feedback.
 - Complete H2's testnet evaluation by M9. Start H1's pilot early in M8, preserving
   its four-week testnet window and settlement time before M9 ends.
 - If delayed, report the missed evidence target. Do not skip review or assume unfunded support.
@@ -70,10 +79,18 @@
 - Review the backlog with builders and operators. Prioritise funds, recovery,
   compatibility, and blocked integrations.
 - Track core maintenance, wallet specification, and PoC engineering separately
-  within H4's allocation.
+  against the [provisional H4 allocation](../05-delivery-plan.md#capacity-and-budget).
+  Include specification, implementation, review, fixes, and evaluation in the
+  wallet estimate; keep both core maintenance and wallet delivery committed.
   Track wallet and operator coordination under H5; charge H3's discovery and
   client implementation to H3 once.
 - Publish supported node, Cardano, API, and script versions.
+- Use the nine monthly progress reports to record supported versions,
+  compatibility updates, significant fixes, unresolved regressions, and actual
+  effort against the H4 allocation.
+- For each of the three quarterly recovery drills, publish the scenario,
+  tested versions, procedure, results, supporting evidence, and follow-up actions.
+  Track follow-up issues through the same maintenance reports.
 - Document backups, restore procedures, and when an upgrade requires closing Heads.
 - Use the existing private [security reporting process](https://github.com/cardano-scaling/hydra/security/policy).
 - Fold lessons from [Hydra operations guidance](https://github.com/cardano-scaling/hydra/blob/168acbf347ab68138897a26c64be81a442e536ef/docs/docs/how-to/operating-hydra.md)

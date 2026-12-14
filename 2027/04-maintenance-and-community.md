@@ -9,8 +9,10 @@ releases, security and bug fixes, recovery testing, and keeping the
 implementation, specification, and formal model aligned. It also covers
 a tentative wallet specification and a working proof of concept (PoC), so
 users can see where their funds are, understand signing requests, and track
-movements between L1 and Heads. Another team may implement the PoC; the core
-team will deliver it if needed.
+movements between L1 and Heads. The PoC will explore deposits initiated from
+the wallet using Head discovery information, and finding existing funds after
+wallet restoration. Another team may implement the PoC; the core team will
+deliver it if needed.
 
 H5 supports adoption through developer assistance, examples, events, and
 public progress reports. It includes seeking application, wallet, and
@@ -27,12 +29,18 @@ coordination and user feedback sit in H5.
 
 - Keep the protocol specification, Agda model, and implementation tests aligned.
 
-- Run three quarterly recovery drills. Investigate performance regressions.
+- Run three quarterly recovery drills. Publish each scenario, result, supporting
+  evidence, and follow-up actions. Investigate performance regressions.
+
+- Use the existing monthly reports to record supported versions, compatibility
+  updates, significant fixes, and unresolved regressions.
 
 - Deliver the wallet engineering described below using H3's shared client.
 
-- Account separately for core maintenance and the wallet specification and PoC
-  within H4.
+- Provisionally allocate 4.5 engineer-months to core maintenance and 2 to the
+  wallet specification, PoC, review, and evaluation within H4's 6.5 months.
+  Refine the estimate by M2 and report actual effort separately. Both remain
+  committed work.
 
   Charge H1-H3 feature work to its respective workstream.
 
@@ -44,8 +52,14 @@ coordination and user feedback sit in H5.
   movements twice.
 
 - Update the existing Head-fund recognition proposal. Reuse H3's Head identity,
-  operator information, and verification code. Define the division between
-  wallet functions and application functions, and seek feedback from wallet teams.
+  operator information, and verification code. The wallet recognises funds,
+  displays balances per Head, and explains and approves transactions. Applications
+  ordinarily organise payment and withdrawal workflows using the shared client.
+
+- Explore the interaction with H3's discovery work. A wallet with a delegated
+  Head's identity and service details can offer to initiate a deposit through
+  the shared client. The user chooses the amount and approves the transaction.
+  Keep this division provisional and refine it with wallet teams and PoC feedback.
 
 - By M2, publish the initial draft and define the PoC environment, interfaces,
   implementation responsibilities, and evaluation plan. Budget engineering
@@ -54,6 +68,11 @@ coordination and user feedback sit in H5.
 - Implement the specification as a working testnet PoC in a development wallet,
   reference extension, or prototype integration. The core team owns delivery;
   another team may implement it, with the core team completing the work if needed.
+
+- Test finding existing funds in two Heads from a fresh wallet installation or
+  restored wallet, including funds received inside a Head without the user's own
+  deposit. Specify what can be rediscovered and what Head information must be
+  retained, restored, or supplied.
 
 - Publish runnable code, setup instructions, and evaluation results. Revise
   the specification from implementation experience and feedback. Accept the
@@ -82,6 +101,7 @@ coordination and user feedback sit in H5.
 
 - Hold four office hours, one workshop, and one public presentation.
 
-- Publish nine monthly progress reports.
+- Publish nine monthly progress reports, including the maintenance evidence above
+  and effort against the provisional H4 allocation.
 
 - Record developer feedback and integration effort.

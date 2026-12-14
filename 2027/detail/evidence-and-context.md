@@ -68,6 +68,8 @@ version and workload, not as forecasts for the proposed application.
   design that fits the explorer, and evidence that users understand their powers
   and dependencies.
 - An initial H4/H5 wallet specification and PoC plan by M2, followed by a runnable
-  implementation and evaluation that inform revisions. The core team owns delivery;
-  wallet-team feedback and implementation contributions are optional.
+  implementation and evaluation that inform revisions. Include the interaction
+  with Head discovery, wallet-initiated deposits, and what is needed to find
+  existing funds after restoration. The core team owns delivery; wallet-team
+  feedback and implementation contributions are optional.
 - Complete task costs, recovery results, and feedback on the usefulness of the PoC.

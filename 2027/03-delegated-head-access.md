@@ -25,8 +25,9 @@ the wallet specification and PoC sit within [H4/H5](04-maintenance-and-community
 - Let users inspect a Head's operators and terms before choosing to deposit.
   An open Head is not automatically a service accepting external clients.
 
-- Users may use and hold funds in any number of Heads. Depositing places funds
-  in a particular Head; there is no separate joining or connecting step.
+- Users may use and hold funds in any number of Heads. A wallet can remember
+  a Head's identity and service details and offer a deposit action. Depositing
+  places funds in that Head; remembering it does not create protocol membership.
 
 ## Operator information and trust
 
@@ -61,6 +62,10 @@ the wallet specification and PoC sit within [H4/H5](04-maintenance-and-community
   any funds already available there; choose a deposit amount only if more
   funds are needed. Explain any movement required from L1 or another Head.
 
+- Explore passing discovery information to the wallet so it can initiate a
+  deposit into a known Head. Design this interaction with the H4/H5 wallet PoC;
+  the user still chooses the amount and approves the deposit transaction.
+
 - Deposit and wait until funds are available. Inspect, sign, and submit
   transactions with the user's spending key.
 
@@ -72,8 +77,9 @@ the wallet specification and PoC sit within [H4/H5](04-maintenance-and-community
   do if an endpoint fails or an operator stops cooperating.
 
 - Reuse existing libraries for the shared Cardano client interface and
-  implementation. H3 owns Head selection, deposits, submission, verification, and
-  withdrawal; H2 owns spending policy and payment records.
+  implementation. H3 owns shared discovery, deposit, submission, verification,
+  and withdrawal operations; H4 owns the wallet interface, including deposit
+  initiation. H2 owns spending policy and payment records.
 
 ## Delivery and evaluation
 

@@ -18,7 +18,8 @@ delivery to improve integration and support further adoption.
   trust requirements, and use a supported client workflow.
 - **[H4/H5. Core and community](04-maintenance-and-community.md):** maintain
   Hydra, publish a tentative wallet specification and implement a PoC for fund
-  visibility and signing, and help external developers and operators use Hydra.
+  visibility, signing, deposits, and restoration, and help external developers
+  and operators use Hydra.
 
 ## Why
 

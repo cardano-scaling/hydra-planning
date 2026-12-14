@@ -17,6 +17,17 @@
 | Contingency | 2 |
 | **Total** | **27** |
 
+H4's provisional allocation is:
+
+| H4 activity | Engineer-months |
+| --- | ---: |
+| Core maintenance: releases, compatibility, fixes, model alignment, and recovery drills | 4.5 |
+| Wallet specification, PoC implementation, review, fixes, and evaluation | 2 |
+| **H4 total** | **6.5** |
+
+Refine this estimate by M2 and report actual effort in the existing monthly
+reports. Core maintenance and the wallet specification and PoC remain committed.
+
 - H4 takes about 24% of capacity, covering core maintenance and wallet engineering.
   Report their effort separately. Wallet coordination and feedback use H5's
   allocation; H3's 5.5 engineer-months cover discovery and delegated access.
@@ -37,6 +48,8 @@ the trust study, explorer, client, and evaluation effort within its allocation.
 Publish an initial wallet specification and define the PoC environment,
 interfaces, implementation responsibilities, and evaluation plan. Cost this
 work within H4, and coordination within H5, alongside their other commitments.
+Refine the provisional H4 split, the wallet/application boundary, the interaction
+with Head discovery, and the metadata needed to find funds after restoration.
 The core team owns wallet PoC delivery and implements it if another team does not.
 Publish evidence and a proceed/stop decision for H1's conditional work below.
 Record the remaining effort for software, integration, and evaluation separately
@@ -64,8 +77,9 @@ within each workstream's allocation.
   and its reference service. Implement H3's explorer extension, metadata
   publication, and reference client, alongside the wallet PoC. Run five early
   usability sessions by M4, including wallet designs, and revise the specification
-  from implementation findings. If H1 passes feasibility, implement the new-chain
-  Head and native-asset/ADA swap route.
+  from implementation findings. Prototype discovery information passed to the
+  wallet and deposits initiated there. If H1 passes feasibility, implement the
+  new-chain Head and native-asset/ADA swap route.
 - **M6:** review progress. Demonstrate H2's agent selecting paid work within its
   budget and completing the task, payment, and recovery workflow using the shared
   client. Demonstrate H3's journey from intended spending to deposit, payment,
@@ -79,6 +93,8 @@ within each workstream's allocation.
 - **M6–7:** finish integrations, independent review, and blocking fixes.
   Complete H3's ledger trust tests, usability, and failure evaluation, and the
   wallet PoC's verification and usability evaluation. Report their results separately.
+  Exercise wallet restoration with existing funds in two Heads, including a
+  balance received inside a Head without the user's own L1 deposit.
   Before H1's pilot, test recovery if either Head stops signing, including after
   secret disclosure, and check swap deadlines against recovery times on both chains.
 - **M8–9:** complete H2's testnet evaluation, release the PoC and supporting
@@ -160,18 +176,31 @@ by the core team, with optional implementation contributions from another team.
   and deposit, pay, and withdraw without developer help. Include balances in
   multiple Heads. Report comprehension and task completion separately, including
   ledger claims versus evidence and endpoint failure versus operator stall.
+- **H4 maintenance:** three quarterly recovery drills with published scenarios,
+  results, supporting evidence, and follow-up actions. Use the nine monthly
+  reports to record supported versions, compatibility updates, significant
+  fixes, unresolved regressions, and effort against the provisional H4 allocation.
 - **H4/H5 wallet specification:** published tentative specification, building
   on the recognition proposal, for fund recognition, transaction presentation
-  and signing, and pending deposits and withdrawals. Publish an initial draft
-  by M2 and revise it from implementation and evaluation findings.
+  and signing, deposit initiation, and pending deposits and withdrawals. Define
+  a provisional wallet/application boundary, interaction with Head discovery,
+  and the metadata needed for rediscovery and restoration. Publish an initial
+  draft by M2 and revise it from implementation and evaluation findings.
 - **H4/H5 wallet PoC:** runnable implementation of the specification on testnets,
   with published source, setup instructions, and verification and failure results.
   A development wallet, reference extension, or prototype integration can satisfy
   this target. The core team delivers it if another team does not. Track production
   wallet adoption separately; an external release or upstream merge is not required.
+- **H4/H5 wallet discovery and restoration:** demonstrate a deposit initiated
+  from the wallet using a known Head's discovery information. From a fresh
+  installation or restored wallet, find and verify existing balances in two
+  Heads, including funds received without the user's own L1 deposit. Report
+  what is discovered from keys and public data separately from recovery using
+  documented metadata restoration or import, and state any remaining limits.
 - **H4/H5 wallet usability:** include wallet designs in the five early sessions
   by M4. By M7, eight of ten users identify their funds and complete funding,
   spending, and withdrawal without developer help using the wallet PoC.
+  Include wallet-initiated deposits and finding existing funds after restoration.
   Sessions may be shared with H3; report each interface's outcomes separately.
 - Publish costs and failures. Separate team, test, and subsidised use from paid adoption.
 - Complete H4/H5's [support and community targets](04-maintenance-and-community.md).
@@ -192,8 +221,10 @@ costs. Report team testing and external evaluation separately.
   acceptance use the reference client and do not depend on independent operator
   participation. Label team operation accurately.
 - H4/H5 own the wallet specification, PoC, evaluation, and maintainer coordination.
-  Use H3's shared client and descriptor; H2 retains its own spending policy and
-  payment records. Keep wallet and H3 acceptance separate.
+  Use H3's shared client and descriptor, including for deposits initiated from
+  the wallet. Develop the tentative discovery interaction jointly with H3;
+  H4 owns wallet presentation and approval. H2 retains its own spending policy
+  and payment records. Keep wallet and H3 acceptance separate.
 - H1 supplies new-chain signing and transaction construction; H3 supplies the
   shared Cardano client. H1's pilot uses public testnets, one additional chain,
   its native asset, and one liquidity provider. Further chains, assets, and swaps

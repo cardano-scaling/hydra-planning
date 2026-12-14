@@ -25,10 +25,13 @@
 - Keep chain observations, operator declarations, and service checks visibly
   distinct. Show when each was last updated. A reachable endpoint does not
   establish that all operators are signing or that balance evidence is current.
-- Pass the intended payment's Head identity and terms to the reference client
-  so the user can choose a balance or approve a deposit. An application can
-  supply the same descriptor directly. Endpoint access is an implementation
-  detail, not a separate user decision to join a Head.
+- Pass the Head identity, service details, and terms to the reference client
+  or wallet so the user can choose a balance or initiate a deposit. An application
+  can supply the same descriptor directly. Prototype the wallet handoff with
+  H4/H5; refine its interface from user feedback.
+- A wallet can remember a Head and call this "connected" in its interface.
+  This means it has the details needed to use the service, not protocol membership
+  or permission to deposit automatically. Users can retain details for many Heads.
 
 ## Head and operator metadata
 
@@ -62,6 +65,9 @@ and instructions for operators. The PoC does not require a new on-chain registry
   hints help locate evidence after a deposit; discovery before funding also
   needs the operator's service advertisement.
   [Recognition draft](https://github.com/skoniog/CIPs/blob/e478b64544f8b116601b3562e1b5309eb9728527/CIP-hydra-head-utxo-recognition/README.md).
+- Specify which descriptor data can be rediscovered and which must be retained
+  or supplied after wallet restoration. Include finding funds received inside
+  a Head without the user making an L1 deposit, using H4's restoration scenario.
 - Limit address disclosure during discovery and identify the L1 data source
   used for verification. Browsing listings should not require a wallet address.
 
@@ -134,6 +140,8 @@ of the code running remotely or of its continued enforcement.
 - Build on the delegated demonstration and existing client libraries. Publish
   the supported shared interface and reusable implementation needed for funding,
   transaction submission, verification, recovery after interruptions, and withdrawal.
+- Expose deposit construction and submission for both applications and the wallet.
+  H4 owns the wallet's initiation and approval flow; H3 owns the shared operations.
 - Support an interactive signer for the reference client and H2's separately
   authorised policy signer. H2 owns spending permissions, task records, and
   receipts. A discovered Head cannot change those permissions.
@@ -196,6 +204,8 @@ of the code running remotely or of its continued enforcement.
   versus operator stall.
 - Use the reference client for H3's evaluation. Share sessions with the wallet
   PoC where useful, and report the results for each interface separately.
+- With H4, test discovery information passed to the wallet, a deposit initiated
+  there, and restoration of the metadata needed to find existing Head balances.
 - Release the explorer extension, metadata specification, reusable client code,
   examples, and reproducible tests. Publish usability findings and remaining
   limitations by M9 under the [delivery plan](../05-delivery-plan.md).
