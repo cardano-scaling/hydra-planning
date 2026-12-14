@@ -7,6 +7,9 @@
 
 ## Capacity and budget
 
+The programme spans nine months with three engineers, giving 27 engineer-months
+including contingency. M1-M9 are months from the programme's start.
+
 | Work | Engineer-months |
 | --- | ---: |
 | H1 - Multi-chain | 6 |
@@ -44,7 +47,9 @@ asset, payment method, and evaluation requirements. Start with direct payments;
 choose escrow only if the task needs its delivery, refund, and dispute lifecycle.
 Define H3's research on intended spending and deposits across Heads, its ledger
 trust investigation, metadata format, and operator publication workflow. Estimate
-the trust study, explorer, client, and evaluation effort within its allocation.
+the trust study, explorer, client, required endpoint adapters, and evaluation
+effort within its allocation. Map the shared client to supported node APIs and
+evidence formats, and agree the interfaces needed by H1, H2, and H4.
 Publish an initial wallet specification and define the PoC environment,
 interfaces, implementation responsibilities, and evaluation plan. Cost this
 work within H4, and coordination within H5, alongside their other commitments.
@@ -75,9 +80,12 @@ within each workstream's allocation.
   Book independent review for work that proceeds.
 - **M3–5:** build reusable payment and client software, H2's agent application,
   and its reference service. Implement H3's explorer extension, metadata
-  publication, and reference client, alongside the wallet PoC. Run five early
-  usability sessions by M4, including wallet designs, and revise the specification
-  from implementation findings. Prototype discovery information passed to the
+  publication, and reference client, alongside the wallet PoC. Prioritise the
+  shared Cardano deposit, submission, verification, and withdrawal operations
+  so H1's Cardano scripts, H2, and H4 can integrate while discovery and trust
+  research continue. Run five early usability sessions by M4, including wallet
+  designs, and revise the specification from implementation findings. Prototype
+  discovery information passed to the
   wallet and deposits initiated there. If H1 passes feasibility, implement the
   new-chain Head and native-asset/ADA swap route.
 - **M6:** review progress. Demonstrate H2's agent selecting paid work within its
@@ -149,6 +157,9 @@ by the core team, with optional implementation contributions from another team.
   sessions, and withdrawal with L1 and prepaid credits against the M2 requirements.
   Estimate whether, and after how many requests, Hydra becomes cheaper than each
   alternative; state assumptions and report if no such point is found.
+  Publish the confirmation UX experiment comparing a fully signed Head snapshot
+  with waiting for L1 settlement, including preferences, waiting time, fees,
+  and understanding of payment status.
 - **H3 trust assessment:** publish the intended ledger rules and acceptable
   differences from L1, methods investigated for verifying their enforcement,
   and the remaining trust assumptions. Test altered ledger rules for their
@@ -161,12 +172,14 @@ by the core team, with optional implementation contributions from another team.
   authentication and update rules, and operator examples. Distinguish chain
   facts, operator declarations, verified behaviour, and service observations.
 - **H3 client:** released shared client interface and implementation, reference
-  client, examples, and verification and recovery tests, reusing existing
-  libraries. Demonstrate discovery, deposits, payment, and withdrawal on two
-  separately configured testnet deployments, with at least three client keys
-  and two operator nodes. Include a user with funds in both Heads, selecting
-  the appropriate balance or deposit for each payment. Declare who controls
-  the operator keys.
+  client, required endpoint adapters, examples, and verification and recovery
+  tests, reusing existing libraries. Demonstrate discovery, deposits, payment,
+  and withdrawal on two separately configured testnet deployments, each with
+  at least two operator
+  nodes holding distinct participant keys. Exercise at least three client keys
+  across the deployments, including a user with funds in both Heads selecting
+  the appropriate balance or deposit for each payment. Declare who controls the
+  operator keys.
 - **H3 failure checks:** reproducible results for mismatched identities, invalid
   endorsements or evidence, stale or misleading listings, changed endpoints,
   network interruptions, operator stalls, and recovery. Show users what remains
@@ -199,7 +212,8 @@ by the core team, with optional implementation contributions from another team.
   documented metadata restoration or import, and state any remaining limits.
 - **H4/H5 wallet usability:** include wallet designs in the five early sessions
   by M4. By M7, eight of ten users identify their funds and complete funding,
-  spending, and withdrawal without developer help using the wallet PoC.
+  spending, and withdrawal without developer help using the wallet PoC and its
+  supporting application.
   Include wallet-initiated deposits and finding existing funds after restoration.
   Sessions may be shared with H3; report each interface's outcomes separately.
 - Publish costs and failures. Separate team, test, and subsidised use from paid adoption.
@@ -217,6 +231,10 @@ costs. Report team testing and external evaluation separately.
   collaborators are not yet confirmed; the wallet PoC proceeds with core-team
   implementation when needed.
 - H1 delays must not block the Cardano application, discovery, or wallet work.
+- H1's Cardano scripts, H2, and H4 depend on H3's shared client operations and
+  any required endpoint adapters. Deliver those before integrations require them;
+  completing the explorer and ledger trust study is not a prerequisite for
+  initial integration against the supported Cardano deployment.
 - The team can operate H3's testnet deployments. Discovery and delegated-access
   acceptance use the reference client and do not depend on independent operator
   participation. Label team operation accurately.

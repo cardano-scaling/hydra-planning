@@ -140,6 +140,10 @@ of the code running remotely or of its continued enforcement.
 - Build on the delegated demonstration and existing client libraries. Publish
   the supported shared interface and reusable implementation needed for funding,
   transaction submission, verification, recovery after interruptions, and withdrawal.
+- By M2, map these operations to the supported node APIs and evidence formats.
+  H3 owns any endpoint adapters needed to serve the promised client operations
+  and balance evidence while keeping administration separate. Include their
+  effort in H3's estimate; H2 owns the x402 service and task/payment records.
 - Expose deposit construction and submission for both applications and the wallet.
   H4 owns the wallet's initiation and approval flow; H3 owns the shared operations.
 - Support an interactive signer for the reference client and H2's separately
@@ -176,7 +180,8 @@ of the code running remotely or of its continued enforcement.
 ## Evaluation and failure checks
 
 - Use two separately configured testnet deployments with different advertised
-  service arrangements, at least three client keys, and two operator nodes.
+  service arrangements. Each Head has at least two operator nodes with distinct
+  participant keys; exercise at least three client keys across the deployments.
   Team operation is sufficient; describe common ownership accurately.
 - Give users spending tasks supported by different Heads. Include existing
   balances in both Heads, a need for an additional deposit, and a recipient

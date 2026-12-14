@@ -7,9 +7,9 @@ delivery to improve integration and support further adoption.
 
 ## Proposed work
 
-- **[H1. Multi-chain](01-multi-chain.md):** Implement the Hydra protocol on an
-  additional blockchain; drive the protocol with the same hydra-node codebase;
-  perform a multi-chain swap.
+- **[H1. Multi-chain](01-multi-chain.md):** assess feasibility, then implement
+  Hydra on one additional blockchain and demonstrate a swap into ADA if the
+  feasibility conditions pass, using the shared hydra-node codebase.
 - **[H2. Agent payments](02-agentic-applications.md):** build and evaluate an
   agent payment PoC using x402, with a reference service and optional provider
   collaboration. Users approve a spending budget once.

@@ -8,7 +8,9 @@
   H5 owns maintainer coordination, developer support, and user feedback.
 - Use H3's shared client, Head descriptor, and verification code. H3 owns
   discovery and delegated access. Evaluate its reference client and the wallet
-  PoC separately, while sharing implementation where useful.
+  PoC separately, while sharing implementation where useful. Use H3's reference
+  client as the supporting application where the wallet does not initiate an
+  action itself; the evaluated journey can span both interfaces.
 - The core team is accountable for delivery. Another team may implement the
   PoC or contribute components; the core team implements or completes it if
   that contribution is unavailable. Work proceeds without an external agreement.
@@ -112,7 +114,8 @@
   specification gaps found during implementation and the resulting revisions.
 - Include wallet designs in the five early usability sessions by M4. By M7,
   eight of ten users should be able to identify their funds and complete funding,
-  spending, and withdrawal without developer help using the wallet PoC.
+  spending, and withdrawal without developer help using the wallet PoC and its
+  supporting application.
   Include the deposit entry points and finding existing funds after restoration.
   Sessions may be shared with H3; record outcomes for each interface separately.
 - Accept specification delivery, the working PoC, and usability results separately.

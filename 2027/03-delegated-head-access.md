@@ -84,16 +84,18 @@ the wallet specification and PoC sit within [H4/H5](04-maintenance-and-community
 ## Delivery and evaluation
 
 - By M2, define the spending journeys, ledger trust questions and investigation,
-  metadata format, and operator publication workflow. Confirm the scope fits
-  H3's allocation.
+  metadata format, and operator publication workflow. Identify the node APIs,
+  evidence formats, and any endpoint adapters needed for the shared client,
+  including their effort within H3's allocation.
 
 - Release the explorer extension, metadata specification, reusable client
   software, examples, and reproducible test results. Publish the trust assessment,
   including what can be verified about ledger enforcement and what cannot.
 
 - Demonstrate the journey on two separately configured testnet deployments,
-  with at least three client keys and two operator nodes. The team can operate
-  both deployments; label their ownership accurately.
+  each with at least two operator nodes holding distinct participant keys.
+  Exercise at least three client keys across the deployments. The team can
+  operate both Heads; label their ownership accurately.
 
 - Run five early usability sessions by M4. By M7, eight of ten users should
   choose suitable Heads for their intended spending, identify operators and

@@ -53,7 +53,8 @@
 ## Implementation if feasible
 
 - Add the new chain's node integration and settlement contracts to the shared
-  Hydra codebase.
+  Hydra codebase. Support two participants and the chain's native asset within
+  the state-size limits established during feasibility.
 
 - Reuse Head logic, networking, and persistence where their assumptions hold.
 
@@ -91,8 +92,8 @@
 
 ## Limits and checks
 
-- Run the pilot on public testnets. Additional chains, assets, and swaps through
-  multiple intermediaries remain later work.
+- Run the pilot for four consecutive weeks on public testnets. Additional
+  chains, assets, and swaps through multiple intermediaries remain later work.
 
 - Test recovery if either Head stops signing during a swap, including after the
   secret is revealed. Show how claims and refunds can be enforced on each

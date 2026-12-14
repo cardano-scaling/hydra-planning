@@ -5,10 +5,11 @@
 ## Summary
 
 Explore running Hydra on a second blockchain and connecting it to Cardano
-through swaps between that chain's native asset and ADA. The hydra-node will
-handle repeated transactions off chain and settle on their respective
-blockchains, without wrapped tokens. The aim is to test whether this creates a
-useful route into Cardano compared with a direct swap.
+through swaps between that chain's native asset and ADA. If feasibility passes,
+implement the new-chain Head and swap route in the shared hydra-node codebase.
+Heads handle repeated transactions off chain, with each asset settling on its
+own blockchain without wrapped tokens. Test whether this creates a useful
+route into Cardano compared with a direct swap.
 
 ## Feasibility (M2)
 
@@ -49,8 +50,9 @@ useful route into Cardano compared with a direct swap.
 
 ## Limits and checks
 
-- Run the pilot on public testnets. Additional chains, assets, and swaps
-  routed through multiple intermediaries are reserved for later work.
+- Run the pilot for four consecutive weeks on public testnets. Additional
+  chains, assets, and swaps routed through multiple intermediaries are reserved
+  for later work.
 
 - Set swap deadlines to allow enough time for disputes and settlement
   on both chains.

@@ -80,6 +80,11 @@ the full cost of completing the chosen task.
   whether, and after how many requests, Hydra becomes cheaper than the alternatives;
   report if no such point is found for the selected workload.
 
+- Run a UX experiment comparing confirmation from a fully signed Head snapshot
+  with waiting for funds to settle on L1 through decommit or Head closure and
+  settlement. Compare preferences, waiting time, fees, and understanding of
+  payment status; make the chosen mode explicit in payment terms and responses.
+
 - Invite developers or providers to try the PoC and give feedback. Report team
   testing and external evaluation separately.
 

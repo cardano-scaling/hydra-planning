@@ -81,8 +81,9 @@ coordination and user feedback sit in H5.
 
 - Include wallet designs in the five early usability sessions by M4. By M7,
   eight of ten users should identify their funds and complete funding, spending,
-  and withdrawal without developer help using the PoC. Share sessions
-  with H3 where useful, but report results for each interface separately.
+  and withdrawal without developer help using the wallet PoC and its supporting
+  application. Share sessions with H3 where useful, but report results for each
+  interface separately.
 
 ## H5 Community building
 
