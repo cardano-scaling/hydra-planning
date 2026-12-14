@@ -1,85 +1,109 @@
 # Multi-chain design notes
 
-[Outline](../01-multi-chain.md) · [Detail index](README.md)
+[Outline](../01-multi-chain.md) ; [Detail index](README.md)
 
-## Which chains
+## Feasibility (M2)
+
+### Candidate chains
 
 | Candidate | Why consider it | Treatment in this plan |
 | --- | --- | --- |
-| Ethereum L1 | Contract tooling and an account-based settlement model | First verification and escrow experiment |
-| Ergo | An extended UTxO model, useful for comparing output and settlement rules | Alternative candidate; compare cost and effort |
+| Ethereum L1 | Contract tooling and an account-based settlement model | Candidate for the Head contract prototype |
+| Ergo | An extended UTxO model, useful for comparing output and settlement rules | Candidate for the Head contract prototype |
 | Bitcoin / Lightning | Another route for exchanging assets with Cardano | Later work; needs a separate settlement or payment-channel design |
-| Midnight, partner chains, EVM L2s | Possible future settlement targets | Record concrete partner interest; no delivery commitment |
 
-- Assess candidates by M2. Select **one additional L1** only if the feasibility
-  conditions are met; otherwise publish the findings and stop the port.
-  Neither Ethereum nor Ergo is a confirmed choice.
-- Compare verification fees, transaction limits, dispute recovery, wallet support,
+- Neither Ethereum nor Ergo is a confirmed choice. The implementation covers
+  one additional L1 and its native asset.
+
+- Compare verification fees, transaction limits, dispute recovery, signing tools,
   implementation effort, and access to a technical collaborator.
+
 - Ergo's ledger similarity does not make Cardano scripts portable unchanged.
   [Ergo model](https://docs.ergoplatform.com/dev/protocol/eutxo/).
-- Ethereum's BLS12-381 operations may help commitment verification. They do not
-  verify Hydra's Ed25519 snapshot signatures. The Ed25519 precompile proposal
-  is stagnant. Benchmark the complete verifier, or cost a reviewed signature change.
-  [EIP-2537](https://eips.ethereum.org/EIPS/eip-2537),
-  [EIP-665](https://eips.ethereum.org/EIPS/eip-665),
-  [Hydra signature verification](https://github.com/cardano-scaling/hydra/blob/168acbf347ab68138897a26c64be81a442e536ef/hydra-plutus/src/Hydra/Contract/Head.hs).
 
-## What the port needs
+### Head contract prototype
+
+- Prototype snapshot signature verification, closure, contesting an old snapshot,
+  and settlement on the candidate network, adapting Hydra's signing scheme if
+  needed. Publish tests showing the transactions required for each operation and
+  their costs.
+
+- Measure how verification and settlement costs change as the Head's state grows.
+  Use the network's transaction limits and these measurements to establish the
+  supported state size.
+
+- Document how claims or refunds can be enforced after an operator stalls or
+  a swap fails, including the keys, state, monitoring, and time needed for recovery.
+
+### Application and cost comparison
+
+- Describe an application flow with repeated transactions in the new Head and
+  swaps into ADA. Specify the expected transaction frequency, session duration,
+  amounts exchanged, and state size.
+
+- Compare the same workload with a route that swaps directly against an L1
+  contract on the other chain, without deploying a second Head. Include setup,
+  transaction and settlement fees, locked liquidity, rebalancing, hosting,
+  operator costs, and withdrawal times.
+
+- Use the measured costs and workload assumptions to estimate whether, and at
+  what transaction volume, the Head route becomes cheaper. State the assumptions
+  and report if no such volume is found for the selected workload.
+
+## Implementation if feasible
+
+- Add the new chain's node integration and settlement contracts to the shared
+  Hydra codebase.
 
 - Reuse Head logic, networking, and persistence where their assumptions hold.
-- Separate Cardano-specific observation, addresses, values, fees, and transaction construction.
-- Implement a restricted ledger and real settlement contracts. The browser
-  playground uses simulated chain behaviour and symbolic cryptography.
-  [Chain interface](https://github.com/cardano-scaling/hydra/blob/168acbf347ab68138897a26c64be81a442e536ef/hydra-node/src/Hydra/Chain.hs),
-  [playground runtime](https://github.com/cardano-scaling/hydra/blob/168acbf347ab68138897a26c64be81a442e536ef/docs/docs/dev/head-playground-runtime.mdx).
-- Define spending keys, snapshot keys, payout addresses, signed-state encoding,
-  commitment parameters, and replay protection across Heads and chains.
-- Start with two participants, the native asset, and ownership or conditional
-  payment outputs. Every supported output must settle on the backing chain.
-- Fund at session start and withdraw through closure. Incremental deposits,
-  withdrawals while open, and arbitrary contracts on the new chain are later work.
+
+- Adapt chain observation, addresses, values, fees, signing, and transaction
+  construction to the selected network.
+
+- Implement a restricted ledger and real settlement contracts.
+
+- Support opening and funding a Head, transacting off chain, closing, contesting
+  outdated snapshots, and settling funds. Ownership and conditional-payment
+  outputs must be enforceable on the backing chain.
+
 - Keep one codebase and Cardano regression coverage. Update models and tests
   when shared protocol assumptions change.
 
 ## Testnet swap workflow
 
-- A user funds the new-chain Head and requests its native asset/ADA quote.
+- Provide scripts demonstrating funding, a native-asset/ADA swap, refunds,
+  and settlement using testnet accounts. H1 implements signing and transaction
+  construction on the new chain; H3 provides the shared Cardano client.
+
+- A user funds the new-chain Head and requests a quote for a swap into ADA.
+
 - One liquidity provider holds inventory in both Heads.
-- Linked hash time-locked contracts use the same secret. Each leg can pay its
-  beneficiary or refund after its deadline. Assets stay on their backing chains.
+
+- Link the payments with hash time-locked contracts that use the same secret.
+  Claims use the secret; unclaimed funds have a refund path after that leg's
+  deadline. Assets settle on their own chains, without wrapped tokens.
+
 - Show amounts, fees, expiry, and recovery conditions before signing.
-- Provide a scripted funding, swap, refund, and settlement flow with testnet accounts.
-  Explain any separate Head spending key and its backup. Use H3's shared client
-  for the Cardano side. A dedicated new-chain browser flow is stretch work.
+
 - Reuse the [Hydra router](https://github.com/cardano-scaling/hydra-lightning-router),
   [HTLC validator](https://github.com/cardano-scaling/htlc), and
   [invoice format](https://github.com/cardano-scaling/hydra-invoices) where compatible.
-- Compare the full port with a direct swap to an L1 contract. Occasional swaps
-  may favour the simpler route; repeated activity may justify a second Head.
-- Include locked liquidity, rebalancing, hosting, and exit fees in the comparison.
-- Identify the Cardano activity the route could support and why the selected
-  workload benefits from a second Head. Portability alone does not justify proceeding.
 
-## Recovery cases
+## Limits and checks
 
-| Case | Design requirement |
-| --- | --- |
-| Other swap leg never appears | Keep the secret private; refund after the deadline |
-| Operator stops signing after secret disclosure | Close and enforce the claim or refund within the allowed time |
-| Old snapshot is submitted | An equipped honest participant contests it in time |
-| Funding or settlement rolls back | Reconcile backing and suspend unsafe continuation |
-| Coordinator restarts or receives a duplicate | Resume from durable records without creating a second swap |
+- Run the pilot on public testnets. Additional chains, assets, and swaps through
+  multiple intermediaries remain later work.
 
-- Deadlines must cover both dispute paths, settlement, chain inclusion, and
-  final claims. Define a latest safe time to reveal the secret.
-- No finite deadline covers an unbounded chain outage.
-- Each Head needs an honest participant with state, keys, monitoring, and fee reserves.
-- Earlier [interoperability work](https://cardano-scaling.github.io/eutxo-l2-interop/close-out/index.html)
-  settled disputes on one L1. Independent chains need a new recovery argument.
-- Feasibility is capped at 1.5 engineer-months through M2. The decision needs
-  executable cost measurements, state-size limits, a recovery argument, a pilot
-  operating plan, and an estimate within the remaining 4.5 engineer-months.
-- The [M2 conditions](../05-delivery-plan.md#m2-decisions) govern further work.
-  A study recommending against the port can be complete while the port and pilot
-  remain undelivered.
+- Test recovery if either Head stops signing during a swap, including after the
+  secret is revealed. Show how claims and refunds can be enforced on each
+  underlying chain. Set swap deadlines and the latest safe time to reveal the
+  secret to allow for Head closure, contestation, settlement, and chain
+  confirmation times.
+
+- Recovery depends on an honest participant in each Head having the required
+  state, keys, monitoring, and fee reserves. Document assumptions about chain
+  availability; finite deadlines cannot cover an unbounded outage.
+
+- During the pilot, measure transaction fees, liquidity requirements, operator
+  running costs, and withdrawal times. Use the results to check the feasibility
+  estimates against the demonstrated application flow.

@@ -1,41 +1,60 @@
 # H1 - Multi-chain Hydra
 
-[Proposal](README.md) · [Delivery plan](05-delivery-plan.md) · [Design detail](detail/multi-chain.md)
+[Proposal](README.md) ; [Delivery plan](05-delivery-plan.md) ; [Design detail](detail/multi-chain.md)
 
-## Feasibility by M2
+## Summary
 
-- Spend at most 1.5 engineer-months on the study. Study Ethereum first and compare Ergo.
-- Publish executable signature-verification and disputed-settlement measurements,
-  state-size limits, and a recovery argument.
+Explore running Hydra on a second blockchain and connecting it to Cardano
+through swaps between that chain's native asset and ADA. The hydra-node will
+handle repeated transactions off chain and settle on their respective
+blockchains, without wrapped tokens. The aim is to test whether this creates a
+useful route into Cardano compared with a direct swap.
+
+## Feasibility (M2)
+
 - Assess a concrete route into Cardano. Compare the selected workload with a
   direct cross-chain swap, including fees, locked liquidity, hosting, and exit costs.
-- Explain whether repeated transactions justify the second Head and what
-  Cardano usage the route could support. Portability alone is insufficient.
-- Proceed with one chain only if the [M2 conditions](05-delivery-plan.md#m2-decisions)
-  are met and the remaining delivery fits within 4.5 engineer-months.
-- Publish the findings even if the decision is to stop. A completed study
-  does not satisfy the port or pilot targets.
+
+- Prototype the critical operations of a Hydra Head contract on the new
+  network: verifying signed snapshots, closing the Head, contesting old
+  snapshots, and settling funds. Publish tests measuring transaction costs and
+  supported state sizes, and document the conditions needed to recover funds
+  if an operator stalls or a swap fails.
+
+- Describe an application flow with repeated transactions in the new Head
+  and swaps into ADA. Estimate whether, and at what transaction volume, it
+  becomes cheaper than direct swaps after including Head setup and operating
+  costs.
 
 ## Deliver if feasibility passes
 
-- A working Head on one additional L1 blockchain.
-- Node integration and settlement contracts in the shared Hydra codebase.
-- Two Head participants. One native asset. Bounded state size.
-- Open, fund, transact, close, contest, and settle.
-- One swap route between that native asset and ADA. One liquidity provider.
-- Conditional payments with refunds. No wrapped tokens.
-- A scripted testnet flow for funding, swapping, refunds, and settlement.
-  H1 owns new-chain signing and transaction construction; H3 supplies the Cardano client.
-- Reuse Head logic and routing work where compatible.
+- Implement a Hydra Head on one additional L1 blockchain, adding its node
+  integration and settlement contracts to the shared Hydra codebase. Support
+  two participants and the chain's native asset, within the state-size limits
+  established during feasibility.
+
+- Support opening and funding a Head, transacting off chain, and closing it
+  to settle funds on the new network, including contesting outdated snapshots.
+
+- Implement a swap route between the new chain's native asset and ADA using
+  one liquidity provider. Use conditional payments with refund paths if the
+  swap expires. Each asset settles on its own chain, without wrapped tokens.
+
+- Provide a scripted testnet demonstration of funding, swapping, refunds,
+  and settlement. H1 implements signing and transaction construction for the
+  new chain; H3 provides the shared client for the Cardano side.
+
+- Reuse existing Head logic and routing components where they support the
+  selected chain and swap design.
 
 ## Limits and checks
 
-- Fund the new Head at session start. Withdraw through closure.
-- Public testnets only. Extra chains, assets, and multi-hop routing are later work.
-- A dedicated new-chain browser flow is stretch work.
-- Test old snapshots, stalled operators, rollbacks, restarts, and refunds.
-- Swap deadlines must allow disputes and settlement on both chains.
-- Each Head needs all participants for progress and an equipped honest
-  participant for dispute protection.
-- Review contracts and recovery before the pilot. Measure fees, liquidity,
-  operator costs, and withdrawal times.
+- Run the pilot on public testnets. Additional chains, assets, and swaps
+  routed through multiple intermediaries are reserved for later work.
+
+- Set swap deadlines to allow enough time for disputes and settlement
+  on both chains.
+
+- Review the contracts and recovery procedures before starting the pilot.
+  Measure transaction fees, required liquidity, operator running costs,
+  and how long it takes to withdraw funds.

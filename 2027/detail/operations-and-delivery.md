@@ -25,8 +25,11 @@
 ## Review and trial readiness
 
 - Book reviewers in M1–2 for M6–7. Include implementation fixes in the engineering budget.
-- H1 review covers settlement contracts, signatures, commitments, node integration,
-  and swap timeouts across both dispute paths.
+- H1 review covers settlement contracts, node integration, and swap claims and
+  refunds on each underlying chain. Test recovery if either Head stops signing,
+  including after secret disclosure. Check that swap deadlines and the latest safe
+  time to reveal the secret allow for closure, contestation, settlement, and chain
+  confirmation times under the documented recovery assumptions.
 - H2/H3 review covers signing authority, budget accounting, client permissions,
   proof verification, duplicate payments, and recovery.
 - Before mainnet: resolve blocking findings, agree per-user and total funding

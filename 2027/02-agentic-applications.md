@@ -2,6 +2,15 @@
 
 [Proposal](README.md) · [Wallets and delegated access](03-wallet-integration.md) · [Design detail](detail/agentic-applications.md)
 
+## Summary
+
+This work extends existing Hydra payment integrations so an AI agent can buy a
+recurring service within a user-approved budget. It combines x402 payment
+requests over HTTP with a separate signer that checks spending permissions and
+limits. Subject to an application agreement and the readiness checks, a capped
+mainnet trial will assess reliability, repeat use, and the full cost of completing
+real tasks, compared with L1 and the application's existing payment method.
+
 ## Software delivery
 
 - A Hydra payment specification, client/server integration, and compatibility tests.

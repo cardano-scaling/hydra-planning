@@ -2,6 +2,18 @@
 
 [Proposal](README.md) · [Delivery plan](05-delivery-plan.md) · [Operating detail](detail/operations-and-delivery.md)
 
+## Summary
+
+H4 keeps Hydra reliable and compatible with Cardano as both evolve. It covers
+releases, security and bug fixes, recovery testing, and keeping the implementation,
+specification, and formal model aligned. This ongoing engineering supports existing
+deployments and the new integrations in this proposal.
+
+H5 supports adoption through developer assistance, examples, events, and public
+progress reports. It includes seeking application, wallet, and target-chain
+collaborators, helping agreed integrations reach release or trial, and identifying
+maintainers and operating responsibilities for continued use after the programme.
+
 ## H4 Maintenance
 
 - Maintain releases, Cardano compatibility, and upgrade guidance.

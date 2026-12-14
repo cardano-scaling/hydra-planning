@@ -2,6 +2,15 @@
 
 [Proposal](README.md) · [Agent applications](02-agentic-applications.md) · [Design detail](detail/wallets-and-delegated-access.md)
 
+## Summary
+
+This work builds on Hydra's delegated Head demonstration to provide a supported
+client library for applications, with the aim of releasing an integration in an
+existing Cardano browser wallet. Users can view funds, sign transactions, and
+track withdrawals without running Hydra nodes. They keep their spending keys,
+while operators remain responsible for signing snapshots and handling disputes.
+The shared client also supports H2's agent payments.
+
 ## Delegated Head access
 
 - Users act as transaction senders and signers. They keep their spending keys.
