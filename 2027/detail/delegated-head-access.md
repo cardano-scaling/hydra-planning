@@ -194,9 +194,8 @@ of the code running remotely or of its continued enforcement.
   Include balances in multiple Heads. Record comprehension and task completion
   separately, including ledger claims versus evidence and endpoint failure
   versus operator stall.
-- Use the reference client regardless of the external wallet release schedule.
-  Share evaluation sessions with wallet work where useful, and report the
-  results for each interface separately.
+- Use the reference client for H3's evaluation. Share sessions with the wallet
+  PoC where useful, and report the results for each interface separately.
 - Release the explorer extension, metadata specification, reusable client code,
   examples, and reproducible tests. Publish usability findings and remaining
   limitations by M9 under the [delivery plan](../05-delivery-plan.md).

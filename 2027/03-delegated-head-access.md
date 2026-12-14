@@ -11,7 +11,7 @@ operators enforce and what still relies on trust. Extend the existing Hydra
 explorer and build a reference workflow from the delegated Head demonstration
 and existing libraries. Evaluate both spending decisions and users' understanding
 of their powers and dependencies. The shared client also supports H2's agent payments;
-wallet integration sits within [H4/H5](04-maintenance-and-community.md#wallet-integration).
+the wallet specification and PoC sit within [H4/H5](04-maintenance-and-community.md#wallet-specification-and-poc).
 
 ## Decide where to deposit and spend
 
@@ -102,5 +102,5 @@ wallet integration sits within [H4/H5](04-maintenance-and-community.md#wallet-in
 - Keep node administration separate from client access. Distinguish transaction
   submission, Head confirmation, and L1 settlement.
 
-- Deliver discovery and delegated access independently of a wallet release.
-  Report software delivery and usability outcomes separately.
+- Evaluate discovery and delegated access through H3's reference client, sharing
+  software with the H4/H5 wallet PoC. Report delivery and usability for each separately.

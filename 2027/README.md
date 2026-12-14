@@ -17,8 +17,8 @@ delivery to improve integration and support further adoption.
   choose where to deposit and spend across Heads, understand operator and ledger
   trust requirements, and use a supported client workflow.
 - **[H4/H5. Core and community](04-maintenance-and-community.md):** maintain
-  Hydra, improve fund visibility and signing in an existing Cardano browser
-  wallet, and help external developers and operators use Hydra.
+  Hydra, publish a tentative wallet specification and implement a PoC for fund
+  visibility and signing, and help external developers and operators use Hydra.
 
 ## Why
 
@@ -49,8 +49,8 @@ See the [evidence notes](detail/evidence-and-context.md) for sources and limits.
 - H2 and H3 use Cardano. They can proceed independently of H1.
 - H2's PoC and testnet evaluation are delivered by the team. Provider collaboration
   is optional.
-- The H4/H5 wallet release depends on the [month-2 conditions](05-delivery-plan.md#m2-decisions).
-  H3's discovery and delegated-access delivery is independent of that release.
+- The team owns delivery of the H4/H5 wallet specification and PoC. Another
+  team may implement the PoC; the core team delivers it if needed.
 - The new chain stays on testnets.
 - See the [delivery plan](05-delivery-plan.md) for milestones, budget, and targets.
 - See the [source notes](06-research-notes.md) for existing work to build on.

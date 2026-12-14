@@ -1,6 +1,6 @@
 # Source notes
 
-[Proposal](README.md) · [Evidence and context](detail/evidence-and-context.md)
+[Proposal](README.md) ; [Evidence and context](detail/evidence-and-context.md)
 
 Baseline: 11 December 2026. Recheck versions before implementation.
 Cited projects provide evidence of existing work; these references imply no
@@ -20,8 +20,9 @@ commitment to participate in this programme.
 - **x402:** [Cardano scheme](https://github.com/coinbase/x402/blob/0e6e8c55d86b4f14234fb6e49a4052074fb93e57/specs/schemes/exact/scheme_exact_cardano.md)
   targets L1. Hydra needs distinct Head identity and confirmation evidence.
 - **Wallets:** [recognition draft](https://github.com/skoniog/CIPs/blob/e478b64544f8b116601b3562e1b5309eb9728527/CIP-hydra-head-utxo-recognition/README.md)
-  is a starting point for H4/H5. Recognition and transaction signing need
-  separate work, using H3's shared client and verification code.
+  is a starting point for H4/H5's tentative specification and working PoC.
+  Recognition and transaction signing need separate work, using H3's shared
+  client and verification code.
 - **Delegation:** [existing demo](https://github.com/cardano-scaling/hydra/blob/168acbf347ab68138897a26c64be81a442e536ef/delegated-demo/README.md)
   lets external users fund, transact, and withdraw with their own keys.
   H3 adds discovery based on intended spending, a ledger trust assessment,

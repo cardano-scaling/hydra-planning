@@ -1,6 +1,6 @@
 # H2 - Agent applications
 
-[Proposal](README.md) · [Head discovery and delegated access](03-delegated-head-access.md) · [Design detail](detail/agentic-applications.md)
+[Proposal](README.md) ; [Head discovery and delegated access](03-delegated-head-access.md) ; [Design detail](detail/agentic-applications.md)
 
 ## Summary
 

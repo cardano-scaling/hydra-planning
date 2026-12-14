@@ -8,9 +8,9 @@
 | --- | --- |
 | H2 team | Agent application, reference service, task and pricing, asset/payment method, testnet hosting, Head operation, and evaluation; define the PoC scope by M2 |
 | H3 team | Research on spending and deposit decisions, ledger trust assessment, explorer extension, operator metadata, shared client, testnet deployments, and usability evaluation |
-| H4/H5 team | Wallet engineering and evaluation within H4; maintainer coordination, operator guidance, and feedback within H5 |
+| H4/H5 team | Own the wallet specification, PoC implementation, and evaluation within H4; maintainer coordination, operator guidance, and feedback within H5 |
 | External service provider (optional) | Help select a realistic task, supply a service endpoint, or contribute integration and evaluation feedback |
-| Wallet maintainer | Agreed interface, supported browser, review slot, release route, and integration responsibilities |
+| Wallet collaborator (optional) | Specification feedback, PoC implementation or integration, and review; the core team completes delivery if needed |
 | Target-chain collaborator | Settlement and signing review; pilot operation and liquidity arrangements if H1 proceeds |
 | Head operators | Snapshot signing, monitoring, outage response, L1 fee reserves, and closure duties |
 
@@ -18,12 +18,13 @@
   evidence without implying participation. One organisation may fill several roles.
 - Confirm who supplies each deployment and its funding. A technical reviewer
   is not automatically a customer or liquidity provider.
-- Publish evidence and a decision for each [M2 condition](../05-delivery-plan.md#m2-decisions).
+- Publish evidence and a decision for H1's [M2 condition](../05-delivery-plan.md#m2-decisions).
   H2's PoC and testnet evaluation proceed with the team's reference service;
-  optional external contributions are agreed separately. Wallet-specific work
-  requires a maintainer agreement and capacity within H4/H5 alongside their
-  other commitments. H3's explorer and reference client proceed independently.
-  H1 requires its own feasibility decision before implementation.
+  optional external contributions are agreed separately. H4/H5 publish the
+  initial wallet specification and PoC plan by M2 and deliver the implementation
+  themselves if another team does not. Production wallet release schedules and
+  maintainer agreements are not prerequisites for the specification or PoC.
+  H1 requires its feasibility decision before implementation.
 - Shared test endpoints need an owner, data policy, and end date. Supply a local
   test setup for developers who cannot use the endpoint.
 
@@ -42,7 +43,7 @@
 - Review H3's ledger trust assessment: acceptable differences from L1, evidence
   of rule enforcement, tests with altered ledger rules, and remaining operator assumptions.
   Distinguish detection by a client from enforceable recovery through the protocol.
-- Review H4's wallet integration for balance presentation, signing consent,
+- Review H4's wallet specification and PoC for balance presentation, signing consent,
   evidence handling, pending movements, and withdrawal.
 - Publish reproducible results for H2's spending and recovery acceptance checks:
   concurrent requests, duplicate requests, restarts with pending payments,
@@ -56,8 +57,10 @@
   Check understanding of ledger evidence, operator responsibilities, and recovery
   powers as well as completion of deposits, payments, and withdrawals.
 - Share early sessions and participant recruitment with wallet evaluation where
-  useful. Report H3 reference-client and H4/H5 wallet outcomes separately;
-  successful reference-client tests do not establish a released wallet integration.
+  useful. Report H3 reference-client and H4/H5 wallet PoC outcomes separately.
+  Check that the PoC implements the proposed wallet behaviour and interfaces;
+  shared-client tests alone do not demonstrate that. Record production wallet
+  adoption as an additional outcome.
 - Complete H2's testnet evaluation by M9. Start H1's pilot early in M8, preserving
   its four-week testnet window and settlement time before M9 ends.
 - If delayed, report the missed evidence target. Do not skip review or assume unfunded support.
@@ -66,7 +69,8 @@
 
 - Review the backlog with builders and operators. Prioritise funds, recovery,
   compatibility, and blocked integrations.
-- Track core maintenance and wallet engineering separately within H4's allocation.
+- Track core maintenance, wallet specification, and PoC engineering separately
+  within H4's allocation.
   Track wallet and operator coordination under H5; charge H3's discovery and
   client implementation to H3 once.
 - Publish supported node, Cardano, API, and script versions.
@@ -110,7 +114,7 @@
 
 - By M6, propose maintainers, supported versions, costs, and funding sources
   for the core, backend, adapter, explorer extension, metadata publication,
-  client library, wallet integration, and examples.
+  client library, wallet specification and PoC, and examples.
 - Show the extra cost of maintaining the second chain separately.
 - By M9, fund continued test deployment operation or complete withdrawal and closure.
   Publish support end dates for unfunded components.

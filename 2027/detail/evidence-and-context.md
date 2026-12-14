@@ -67,6 +67,7 @@ version and workload, not as forecasts for the proposed application.
 - Research on users' intended spending and deposits across Heads, a metadata
   design that fits the explorer, and evidence that users understand their powers
   and dependencies.
-- An H4/H5 wallet delivery agreement, capacity estimate, and release commitments meeting the
-  [M2 conditions](../05-delivery-plan.md#m2-decisions).
+- An initial H4/H5 wallet specification and PoC plan by M2, followed by a runnable
+  implementation and evaluation that inform revisions. The core team owns delivery;
+  wallet-team feedback and implementation contributions are optional.
 - Complete task costs, recovery results, and feedback on the usefulness of the PoC.
