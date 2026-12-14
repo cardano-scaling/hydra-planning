@@ -7,7 +7,7 @@
 | Role | Responsibility or contribution |
 | --- | --- |
 | H2 team | Agent application, reference service, task and pricing, asset/payment method, testnet hosting, Head operation, and evaluation; define the PoC scope by M2 |
-| H3 team | Explorer extension, operator metadata, shared client, reference workflow, testnet deployments, and evaluation of usability and trust understanding |
+| H3 team | Research on spending and deposit decisions, ledger trust assessment, explorer extension, operator metadata, shared client, testnet deployments, and usability evaluation |
 | H4/H5 team | Wallet engineering and evaluation within H4; maintainer coordination, operator guidance, and feedback within H5 |
 | External service provider (optional) | Help select a realistic task, supply a service endpoint, or contribute integration and evaluation feedback |
 | Wallet maintainer | Agreed interface, supported browser, review slot, release route, and integration responsibilities |
@@ -39,17 +39,22 @@
   proof verification, duplicate payments, and recovery. Include H3's metadata
   authentication, identity bindings, stale or misleading listings, changed
   endpoints, and the distinction between service reachability and Head progress.
+- Review H3's ledger trust assessment: acceptable differences from L1, evidence
+  of rule enforcement, tests with altered ledger rules, and remaining operator assumptions.
+  Distinguish detection by a client from enforceable recovery through the protocol.
 - Review H4's wallet integration for balance presentation, signing consent,
   evidence handling, pending movements, and withdrawal.
 - Publish reproducible results for H2's spending and recovery acceptance checks:
   concurrent requests, duplicate requests, restarts with pending payments,
   stopping new spending, and withdrawal of remaining funds.
 - Resolve blocking review findings before software releases and H1's pilot.
-- Rehearse budget revocation, client disconnection, operator outage, and withdrawal.
+- Rehearse budget revocation, network interruptions, operator outage, and withdrawal.
 - Evaluate H3 on two separately configured testnet deployments. Record the
   actual ownership of operator keys, including team-controlled deployments.
-  Check whether users understand operator responsibilities and their own
-  recovery powers as well as completing the discovery-to-withdrawal journey.
+  Include users with funds in both Heads and tasks requiring a choice of balance
+  or an additional deposit. Research how intended spending shapes these choices.
+  Check understanding of ledger evidence, operator responsibilities, and recovery
+  powers as well as completion of deposits, payments, and withdrawals.
 - Share early sessions and participant recruitment with wallet evaluation where
   useful. Report H3 reference-client and H4/H5 wallet outcomes separately;
   successful reference-client tests do not establish a released wallet integration.

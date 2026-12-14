@@ -57,7 +57,8 @@ Wallet engineering sits in H4; maintainer coordination and user feedback sit in 
   wallet and target-chain work that passes its conditions.
 - Publish client examples, a local test setup, and operator guidance.
 - Help operators publish Head listings and give feedback on discovery and trust
-  explanations. Support H3's evaluation and the wallet usability sessions.
+  explanations. Support H3's research on where users want to spend and deposit,
+  its evaluation, and the wallet usability sessions.
 - Hold four office hours, one workshop, and one public presentation.
 - Publish nine monthly progress reports.
 - Record developer feedback and integration effort.

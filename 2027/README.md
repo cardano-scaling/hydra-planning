@@ -14,8 +14,8 @@ delivery to improve integration and support further adoption.
   agent payment PoC using x402, with a reference service and optional provider
   collaboration. Users approve a spending budget once.
 - **[H3. Head discovery and delegated access](03-delegated-head-access.md):**
-  find Heads through the explorer, understand their operators and trust requirements,
-  and fund, use, and withdraw through a supported client workflow.
+  choose where to deposit and spend across Heads, understand operator and ledger
+  trust requirements, and use a supported client workflow.
 - **[H4/H5. Core and community](04-maintenance-and-community.md):** maintain
   Hydra, improve fund visibility and signing in an existing Cardano browser
   wallet, and help external developers and operators use Hydra.
@@ -24,8 +24,8 @@ delivery to improve integration and support further adoption.
 
 - Test whether another network's users gain a useful route into Cardano.
 - Make repeated small payments practical for agents.
-- Help people choose and use operator-run Heads with an understanding of their
-  powers and dependencies, and see their funds clearly in their wallet.
+- Help people place funds where they want to spend them, understand their powers
+  and dependencies when using operator-run Heads, and see their funds clearly.
 
 ## Building on 2026 delivery
 

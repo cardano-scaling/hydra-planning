@@ -31,9 +31,10 @@
 By M2, define H2's PoC task, the agent's purchasing decision, service pricing,
 asset, payment method, and evaluation requirements. Start with direct payments;
 choose escrow only if the task needs its delivery, refund, and dispute lifecycle.
-Define H3's metadata format, operator publication workflow, trust explanations,
-and client handoff, and estimate the explorer, client, and evaluation effort
-within its allocation. Cost wallet implementation and evaluation within H4,
+Define H3's research on intended spending and deposits across Heads, its ledger
+trust investigation, metadata format, and operator publication workflow. Estimate
+the trust study, explorer, client, and evaluation effort within its allocation.
+Cost wallet implementation and evaluation within H4,
 and coordination within H5, alongside their other commitments.
 Publish evidence and a proceed/stop decision for each conditional activity below.
 Record the remaining effort for software, integration, and evaluation separately
@@ -54,7 +55,8 @@ within each workstream's allocation.
 
 - **M1–2:** establish the usage baseline and interfaces. Complete H1 feasibility
   and the wallet decision above. Define H2's PoC and evaluation requirements.
-  Design H3's Head listings, metadata, trust explanations, and client handoff.
+  Research H3's spending and deposit decisions. Define the ledger trust questions,
+  evidence to investigate, and initial discovery and metadata designs.
   Book independent review for work that proceeds.
 - **M3–5:** build reusable payment and client software, H2's agent application,
   and its reference service. Implement H3's explorer extension, metadata
@@ -64,20 +66,23 @@ within each workstream's allocation.
   For H1, implement the new-chain Head and native-asset/ADA swap route.
 - **M6:** review progress. Demonstrate H2's agent selecting paid work within its
   budget and completing the task, payment, and recovery workflow using the shared
-  client. Demonstrate H3's discovery-to-withdrawal journey and review users'
-  understanding of operator responsibilities. If H1 proceeds, demonstrate its scripted
+  client. Demonstrate H3's journey from intended spending to deposit, payment,
+  and withdrawal, including balances in multiple Heads. Review the ledger trust
+  findings and users' understanding of operator responsibilities.
+  If H1 proceeds, demonstrate its scripted
   testnet flow for funding, swapping, refunds, and settlement.
   Review remaining integrations and evaluations. Propose maintenance owners
   and ongoing costs.
 - **M6–7:** finish integrations, independent review, and blocking fixes.
-  Complete H3's usability and failure evaluation, and the wallet usability
-  evaluation where its integration proceeds; report their results separately.
+  Complete H3's ledger trust tests, usability, and failure evaluation, and the
+  wallet usability evaluation where its integration proceeds. Report their
+  results separately.
   Before H1's pilot, test recovery if either Head stops signing, including after
   secret disclosure, and check swap deadlines against recovery times on both chains.
 - **M8–9:** complete H2's testnet evaluation, release the PoC and supporting
   software, and report results. Release H3's explorer extension, metadata
-  specification, client software, and evaluation findings. Complete the wallet
-  release if its conditions are met. Run H1's pilot if its conditions are met,
+  specification, client software, trust assessment, and evaluation findings.
+  Complete the wallet release if its conditions are met. Run H1's pilot if its conditions are met,
   starting early in M8. Reserve time for withdrawal and closure by M9.
   Compare H1's measured pilot costs and withdrawal times with its feasibility estimates.
 
@@ -124,23 +129,33 @@ External provider collaboration is optional for H2.
   sessions, and withdrawal with L1 and prepaid credits against the M2 requirements.
   Estimate whether, and after how many requests, Hydra becomes cheaper than each
   alternative; state assumptions and report if no such point is found.
-- **H3 discovery:** released explorer extension with opt-in service listings,
-  operator information, admission and withdrawal terms, and connection handoff.
-  Publish the metadata format, authentication and update rules, and operator
-  examples. Distinguish chain facts, operator declarations, and service observations.
+- **H3 trust assessment:** publish the intended ledger rules and acceptable
+  differences from L1, methods investigated for verifying their enforcement,
+  and the remaining trust assumptions. Test altered ledger rules for their
+  effects on spending authority, progress, and L1 settlement. Separate what
+  clients can detect from what operators and L1 can enforce.
+- **H3 discovery:** published user research and a released explorer extension
+  helping users choose where to deposit and spend based on intended payments
+  and existing balances. Include opt-in service listings, operator information,
+  ledger claims and evidence, and deposit and withdrawal terms. Publish metadata,
+  authentication and update rules, and operator examples. Distinguish chain
+  facts, operator declarations, verified behaviour, and service observations.
 - **H3 client:** released shared client interface and implementation, reference
   client, examples, and verification and recovery tests, reusing existing
-  libraries. Demonstrate discovery, funding, payment, and withdrawal on two
+  libraries. Demonstrate discovery, deposits, payment, and withdrawal on two
   separately configured testnet deployments, with at least three client keys
-  and two operator nodes. Declare who controls the operator keys.
+  and two operator nodes. Include a user with funds in both Heads, selecting
+  the appropriate balance or deposit for each payment. Declare who controls
+  the operator keys.
 - **H3 failure checks:** reproducible results for mismatched identities, invalid
   endorsements or evidence, stale or misleading listings, changed endpoints,
-  disconnections, operator stalls, and recovery. Show users what remains possible
-  in each failure case.
-- **H3 usability:** five early sessions by M4. By M7, eight of ten users find a
-  suitable Head, identify its operators and recovery dependencies, and complete
-  funding, payment, and withdrawal without developer help. Report comprehension
-  and task completion separately, including endpoint failure versus operator stall.
+  network interruptions, operator stalls, and recovery. Show users what remains
+  possible in each failure case.
+- **H3 usability:** five early sessions by M4. By M7, eight of ten users choose
+  suitable Heads for intended spending, identify operators and trust requirements,
+  and deposit, pay, and withdraw without developer help. Include balances in
+  multiple Heads. Report comprehension and task completion separately, including
+  ledger claims versus evidence and endpoint failure versus operator stall.
 - **H4/H5 wallet integration:** updated recognition proposal and a released
   integration in an existing Cardano browser wallet, meeting the M2 agreement.
   A pull request or reference extension is evidence of partial work, not release.

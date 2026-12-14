@@ -4,30 +4,40 @@
 
 ## Summary
 
-Help users find Heads they can use, understand who operates them and what they
-must trust, and fund, use, and withdraw from a Head without running a node.
-Extend the existing Hydra explorer with operator listings and connection details,
-and build a reference client workflow from the delegated Head demonstration and
-existing libraries. Evaluate whether users can complete the journey and understand
-their powers and dependencies. The shared client also supports H2's agent payments;
+Help users decide where to deposit and spend their funds across one or more
+Heads, based on the applications and recipients they want to pay, the operators,
+and the trust required. Investigate what users can verify about the ledger rules
+operators enforce and what still relies on trust. Extend the existing Hydra
+explorer and build a reference workflow from the delegated Head demonstration
+and existing libraries. Evaluate both spending decisions and users' understanding
+of their powers and dependencies. The shared client also supports H2's agent payments;
 wallet integration sits within [H4/H5](04-maintenance-and-community.md#wallet-integration).
 
-## Find a Head
+## Decide where to deposit and spend
+
+- Research how users want to spend their funds and what information helps them
+  choose suitable Heads, decide how much to deposit, and use existing balances.
+  Use these findings to design the discovery and payment journeys.
 
 - Extend the existing explorer with opt-in listings for Heads offering access
-  to external clients. Show their purpose, network, supported assets or
-  applications, and admission requirements.
+  to external clients.
 
-- Show whether operators are accepting users and deposits, alongside the
-  observed Head state and the time of the latest service check.
-
-- Let users inspect a Head's operators and terms before choosing to connect.
+- Let users inspect a Head's operators and terms before choosing to deposit.
   An open Head is not automatically a service accepting external clients.
+
+- Users may use and hold funds in any number of Heads. Depositing places funds
+  in a particular Head; there is no separate joining or connecting step.
 
 ## Operator information and trust
 
+- Work out the trust regime: how users can establish which Cardano ledger
+  rules operators actually enforce, which differences from L1 are acceptable,
+  and whether others could compromise spending authority or withdrawal to L1.
+  Distinguish operator declarations, verifiable evidence, and remaining assumptions.
+
 - Publish a small metadata format linking each Head to operator profiles,
-  contact details, client endpoints, fees, and funding and withdrawal arrangements.
+  contact details, client endpoints, fees, and funding and withdrawal
+  arrangements.
 
 - Bind declarations to the network, Head, and relevant participant keys.
   Support authenticated updates and expiry, starting with operator-hosted
@@ -42,46 +52,52 @@ wallet integration sits within [H4/H5](04-maintenance-and-community.md#wallet-in
 
 - Users keep their spending keys. Operators sign snapshots and handle L1
   recovery. All operators must sign for normal progress; protection depends
-  on an honest operator able to act. Explain these dependencies before funding.
+  on an honest operator enforcing the agreed ledger rules and able to act.
+  Explain these dependencies before depositing.
 
 ## Client workflow
 
-- Discover a suitable Head, inspect its operators and terms, and approve its
-  connection details. Connecting as a client does not make the user a
-  snapshot-signing participant or grant spending permission.
+- Start with the intended payment or application. Identify a suitable Head and
+  any funds already available there; choose a deposit amount only if more
+  funds are needed. Explain any movement required from L1 or another Head.
 
 - Deposit and wait until funds are available. Inspect, sign, and submit
   transactions with the user's spending key.
 
-- Show balances and confirmation evidence, label stale or incomplete results,
-  and reconcile pending transactions after reconnection before retrying.
+- Show balances and confirmation evidence for each Head. Label stale or
+  incomplete results, and reconcile pending transactions after an interruption
+  before retrying. Funds in different Heads are not a single spendable balance.
 
 - Request withdrawal and track the return to L1. Explain what the user can
   do if an endpoint fails or an operator stops cooperating.
 
 - Reuse existing libraries for the shared Cardano client interface and
-  implementation. H3 owns connection, funding, submission, verification, and
+  implementation. H3 owns Head selection, deposits, submission, verification, and
   withdrawal; H2 owns spending policy and payment records.
 
 ## Delivery and evaluation
 
-- By M2, define the metadata format, operator publication workflow, trust
-  explanations, and client handoff. Confirm the scope fits H3's allocation.
+- By M2, define the spending journeys, ledger trust questions and investigation,
+  metadata format, and operator publication workflow. Confirm the scope fits
+  H3's allocation.
 
 - Release the explorer extension, metadata specification, reusable client
-  software, examples, and reproducible test results.
+  software, examples, and reproducible test results. Publish the trust assessment,
+  including what can be verified about ledger enforcement and what cannot.
 
 - Demonstrate the journey on two separately configured testnet deployments,
   with at least three client keys and two operator nodes. The team can operate
   both deployments; label their ownership accurately.
 
 - Run five early usability sessions by M4. By M7, eight of ten users should
-  find a suitable Head, identify its operators and recovery dependencies,
-  and fund, transact, and withdraw without developer help.
+  choose suitable Heads for their intended spending, identify operators and
+  trust requirements, and deposit, transact, and withdraw without developer help.
+  Include users with funds in more than one Head.
 
-- Test stale or misleading listings, invalid evidence, client disconnections,
-  endpoint failures, operator stalls, and recovery. Check whether users
-  understand the difference between an unavailable endpoint and a stalled Head.
+- Test stale or misleading listings, invalid evidence, changed ledger rules,
+  network interruptions, endpoint failures, operator stalls, and recovery.
+  Check whether users understand the difference between an unavailable endpoint
+  and a stalled Head.
 
 - Keep node administration separate from client access. Distinguish transaction
   submission, Head confirmation, and L1 settlement.

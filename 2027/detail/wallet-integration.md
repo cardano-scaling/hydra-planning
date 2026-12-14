@@ -37,12 +37,17 @@
 
 - Separate L1 funds, funds in each Head, pending deposits, withdrawals, and closure.
   Associate each Head balance with its identity and operator information.
+- Track funds in any number of Heads; deposits determine where funds are held.
+  Identify the source Head for each payment, whether it supports the intended
+  use, and any further deposit or movement required.
 - Count each movement once. Reconcile rollbacks before presenting a deposit as recoverable.
   [Deposit lifecycle](https://github.com/cardano-scaling/hydra/blob/168acbf347ab68138897a26c64be81a442e536ef/docs/docs/how-to/incremental-commit.md).
 - Before signing, show Head, network, assets, recipients, fees, and balance changes.
   A changed amount or recipient needs new approval.
 - Preserve the last verified balance and its age when evidence is unavailable.
   Label partial or stale results, and distinguish pending actions from confirmed funds.
+- Apply H3's trust findings when describing evidence. A verified snapshot or
+  balance alone should not be presented as proof of ledger rule enforcement.
 - Provide a route to the selected service's withdrawal instructions, recovery
   arrangements, and contacts, using the same descriptor as H3's discovery flow.
 
@@ -53,7 +58,7 @@
   request or reference extension records partial progress toward release.
 - Target one released integration in an existing Cardano browser wallet.
   Check wrong Head or network, changed transaction details, invalid or stale
-  evidence, reconnection, pending movements, and withdrawal.
+  evidence, network interruptions, pending movements, and withdrawal.
 - Include wallet designs in the five early usability sessions by M4. By M7,
   eight of ten users should be able to identify their funds and complete funding,
   spending, and withdrawal without developer help using the wallet integration.

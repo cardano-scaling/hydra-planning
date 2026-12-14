@@ -24,11 +24,19 @@ commitment to participate in this programme.
   separate work, using H3's shared client and verification code.
 - **Delegation:** [existing demo](https://github.com/cardano-scaling/hydra/blob/168acbf347ab68138897a26c64be81a442e536ef/delegated-demo/README.md)
   lets external users fund, transact, and withdraw with their own keys.
-  H3 adds discovery, operator and trust information, and an evaluated client journey.
+  H3 adds discovery based on intended spending, a ledger trust assessment,
+  operator information, and an evaluated journey across multiple Head balances.
 - **Discovery:** [Hydra explorer](https://github.com/cardano-scaling/hydra-explorer)
   aggregates chain observations; its [client API](https://github.com/cardano-scaling/hydra-explorer/blob/master/api/client-api.yaml)
   exposes Head state and participant information. H3 adds opt-in service listings,
-  authenticated operator metadata, and a handoff to the reference client.
+  authenticated operator metadata, and a flow from intended spending to
+  deposits and payments through the reference client.
+- **Ledger trust:** [configuration guidance](https://hydra.family/head-protocol/docs/configuration)
+  describes supported differences from L1 and settlement constraints. The
+  [Head validator](https://github.com/cardano-scaling/hydra/blob/168acbf347ab68138897a26c64be81a442e536ef/hydra-plutus/src/Hydra/Contract/Head.hs)
+  checks the settlement protocol, not every off-chain transaction's ledger
+  validation. H3 investigates evidence of rule enforcement and the effects of
+  deviations on users' authority and ability to recover funds.
 - **Trust model:** [delegated topology](https://github.com/cardano-scaling/hydra/blob/168acbf347ab68138897a26c64be81a442e536ef/docs/topologies/delegated-head/index.md)
   separates spending keys from operator keys. Progress and dispute handling
   still depend on operators.
