@@ -1,4 +1,4 @@
-# H4 and H5 — Maintenance and community
+# H4 and H5 - Maintenance and community
 
 [Proposal](README.md) · [Delivery plan](05-delivery-plan.md) · [Operating detail](detail/operations-and-delivery.md)
 

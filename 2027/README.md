@@ -5,22 +5,18 @@ Draft outline · 11 December 2026
 Hydra already supports applications on Cardano. This proposal builds on that
 delivery to improve integration and support further adoption.
 
-- Nine months. Three engineers. 27 engineer-months.
-- Decisions on conditional work at month 2; progress review at month 6.
-- Funding amount to be costed.
-
 ## Proposed work
 
-- **[H1 — Multi-chain](01-multi-chain.md):** assess one additional blockchain.
+- **[H1 - Multi-chain](01-multi-chain.md):** assess one additional blockchain.
   If the month-2 conditions are met, build a Head and native-asset/ADA swap route.
   Keep each asset on its own chain.
-- **[H2 — Agent payments](02-agentic-applications.md):** one application using
+- **[H2 - Agent payments](02-agentic-applications.md):** one application using
   x402, the HTTP payment standard. Users approve a spending budget once.
-- **[H3 — Delegated Head access](03-wallet-integration.md#delegated-head-access):**
+- **[H3 - Delegated Head access](03-wallet-integration.md#delegated-head-access):**
   users sign and submit transactions. Operators run the Head and sign snapshots.
-- **[H3 — Wallet integration](03-wallet-integration.md):** one existing Cardano
+- **[H3 - Wallet integration](03-wallet-integration.md):** one existing Cardano
   browser wallet. Show funds, approve spending, and track withdrawals.
-- **[H4/H5 — Core and community](04-maintenance-and-community.md):** maintain
+- **[H4/H5 - Core and community](04-maintenance-and-community.md):** maintain
   Hydra and help external developers use it.
 
 ## Why

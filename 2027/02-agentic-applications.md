@@ -1,4 +1,4 @@
-# H2 — Agent applications
+# H2 - Agent applications
 
 [Proposal](README.md) · [Wallets and delegated access](03-wallet-integration.md) · [Design detail](detail/agentic-applications.md)
 

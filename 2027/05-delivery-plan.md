@@ -10,11 +10,11 @@
 
 | Work | Engineer-months |
 | --- | ---: |
-| H1 — Multi-chain | 6 |
-| H2 — Agent applications | 5.5 |
-| H3 — Wallets and delegated access | 5.5 |
-| H4 — Maintenance | 6.5 |
-| H5 — Community | 1.5 |
+| H1 - Multi-chain | 6 |
+| H2 - Agent applications | 5.5 |
+| H3 - Wallets and delegated access | 5.5 |
+| H4 - Maintenance | 6.5 |
+| H5 - Community | 1.5 |
 | Contingency | 2 |
 | **Total** | **27** |
 
