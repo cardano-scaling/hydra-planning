@@ -11,13 +11,16 @@
 | --- | ---: |
 | H1 - Multi-chain | 6 |
 | H2 - Agent applications | 5.5 |
-| H3 - Wallets and delegated access | 5.5 |
-| H4 - Maintenance | 6.5 |
+| H3 - Head discovery and delegated access | 5.5 |
+| H4 - Maintenance and wallet integration | 6.5 |
 | H5 - Community | 1.5 |
 | Contingency | 2 |
 | **Total** | **27** |
 
-- Maintenance takes about 24% of capacity. Shared work is counted once.
+- H4 takes about 24% of capacity, covering core maintenance and wallet engineering.
+  Report their effort separately. Wallet coordination and feedback use H5's
+  allocation; H3's 5.5 engineer-months cover discovery and delegated access.
+  Shared client work is counted once under H3.
 - H1's six engineer-months cover feasibility and, if it passes, the port and
   public-testnet pilot.
 - Add independent review, infrastructure, evaluation, and community expenses.
@@ -28,6 +31,10 @@
 By M2, define H2's PoC task, the agent's purchasing decision, service pricing,
 asset, payment method, and evaluation requirements. Start with direct payments;
 choose escrow only if the task needs its delivery, refund, and dispute lifecycle.
+Define H3's metadata format, operator publication workflow, trust explanations,
+and client handoff, and estimate the explorer, client, and evaluation effort
+within its allocation. Cost wallet implementation and evaluation within H4,
+and coordination within H5, alongside their other commitments.
 Publish evidence and a proceed/stop decision for each conditional activity below.
 Record the remaining effort for software, integration, and evaluation separately
 within each workstream's allocation.
@@ -35,7 +42,7 @@ within each workstream's allocation.
 | Activity | Conditions for proceeding | If unmet |
 | --- | --- | --- |
 | H1 port and pilot | Head contract prototype supporting the selected workload within measured transaction and state-size limits; documented recovery conditions; and an application flow with repeated transactions and swaps into ADA, supported by a cost comparison with direct swaps | Publish feasibility findings; hold the implementation allocation |
-| H3 wallet release | Maintainer agreement on the interface, supported browser, review process, release route, and integration responsibilities | Hold wallet-specific work; continue the shared client |
+| H4/H5 wallet release | Maintainer agreement on the interface, supported browser, review process, release route, and responsibilities; implementation and evaluation fit within H4, and coordination within H5, alongside their other commitments | Hold wallet-specific implementation and report the release as unmet; H3 discovery and delegated access continue independently |
 
 - Further funding for conditional work requires published evidence and milestone
   acceptance. Hold unreleased allocations; return them unless an alternative use
@@ -47,22 +54,30 @@ within each workstream's allocation.
 
 - **M1–2:** establish the usage baseline and interfaces. Complete H1 feasibility
   and the wallet decision above. Define H2's PoC and evaluation requirements.
+  Design H3's Head listings, metadata, trust explanations, and client handoff.
   Book independent review for work that proceeds.
 - **M3–5:** build reusable payment and client software, H2's agent application,
-  and its reference service. Progress the chain and wallet integrations that
+  and its reference service. Implement H3's explorer extension, metadata
+  publication, and reference client. Run five early usability sessions by M4,
+  including wallet designs. Progress the chain and wallet integrations that
   passed their M2 conditions.
   For H1, implement the new-chain Head and native-asset/ADA swap route.
 - **M6:** review progress. Demonstrate H2's agent selecting paid work within its
   budget and completing the task, payment, and recovery workflow using the shared
-  client. If H1 proceeds, demonstrate its scripted
+  client. Demonstrate H3's discovery-to-withdrawal journey and review users'
+  understanding of operator responsibilities. If H1 proceeds, demonstrate its scripted
   testnet flow for funding, swapping, refunds, and settlement.
   Review remaining integrations and evaluations. Propose maintenance owners
   and ongoing costs.
 - **M6–7:** finish integrations, independent review, and blocking fixes.
+  Complete H3's usability and failure evaluation, and the wallet usability
+  evaluation where its integration proceeds; report their results separately.
   Before H1's pilot, test recovery if either Head stops signing, including after
   secret disclosure, and check swap deadlines against recovery times on both chains.
 - **M8–9:** complete H2's testnet evaluation, release the PoC and supporting
-  software, and report results. Run H1's pilot if its conditions are met,
+  software, and report results. Release H3's explorer extension, metadata
+  specification, client software, and evaluation findings. Complete the wallet
+  release if its conditions are met. Run H1's pilot if its conditions are met,
   starting early in M8. Reserve time for withdrawal and closure by M9.
   Compare H1's measured pilot costs and withdrawal times with its feasibility estimates.
 
@@ -109,12 +124,31 @@ External provider collaboration is optional for H2.
   sessions, and withdrawal with L1 and prepaid credits against the M2 requirements.
   Estimate whether, and after how many requests, Hydra becomes cheaper than each
   alternative; state assumptions and report if no such point is found.
-- **H3 software:** released shared client library, examples, and verification
-  and recovery tests. Exercise at least three independent client keys and two operators.
-- **H3 integration:** released integration in an existing Cardano browser wallet.
+- **H3 discovery:** released explorer extension with opt-in service listings,
+  operator information, admission and withdrawal terms, and connection handoff.
+  Publish the metadata format, authentication and update rules, and operator
+  examples. Distinguish chain facts, operator declarations, and service observations.
+- **H3 client:** released shared client interface and implementation, reference
+  client, examples, and verification and recovery tests, reusing existing
+  libraries. Demonstrate discovery, funding, payment, and withdrawal on two
+  separately configured testnet deployments, with at least three client keys
+  and two operator nodes. Declare who controls the operator keys.
+- **H3 failure checks:** reproducible results for mismatched identities, invalid
+  endorsements or evidence, stale or misleading listings, changed endpoints,
+  disconnections, operator stalls, and recovery. Show users what remains possible
+  in each failure case.
+- **H3 usability:** five early sessions by M4. By M7, eight of ten users find a
+  suitable Head, identify its operators and recovery dependencies, and complete
+  funding, payment, and withdrawal without developer help. Report comprehension
+  and task completion separately, including endpoint failure versus operator stall.
+- **H4/H5 wallet integration:** updated recognition proposal and a released
+  integration in an existing Cardano browser wallet, meeting the M2 agreement.
   A pull request or reference extension is evidence of partial work, not release.
-- **H3 usability:** five early sessions by M4. Eight of ten users complete the
-  wallet journey without developer help by M7.
+- **H4/H5 wallet usability:** include wallet designs in the five early sessions
+  by M4. By M7, eight of ten users identify their funds and complete funding,
+  spending, and withdrawal without developer help using the wallet integration.
+  Sessions may be shared with H3; report each interface's outcomes separately.
+  Prototype testing does not satisfy the wallet release target.
 - Publish costs and failures. Separate team, test, and subsidised use from paid adoption.
 - Complete H4/H5's [support and community targets](04-maintenance-and-community.md).
 
@@ -128,7 +162,12 @@ costs. Report team testing and external evaluation separately.
 - The team owns H2's PoC application, reference service, and testnet operation.
   External provider collaboration is optional. Wallet and target-chain partners
   are not yet confirmed.
-- H1 delays must not block the Cardano application and wallet work.
+- H1 delays must not block the Cardano application, discovery, or wallet work.
+- The team can operate H3's testnet deployments. Discovery and delegated-access
+  acceptance use the reference client and do not depend on an external wallet
+  release or independent operator participation. Label team operation accurately.
+- H4/H5 own wallet integration and maintainer coordination. Use H3's shared
+  client and descriptor; H2 retains its own spending policy and payment records.
 - H1 supplies new-chain signing and transaction construction; H3 supplies the
   shared Cardano client. H1's pilot uses public testnets, one additional chain,
   its native asset, and one liquidity provider. Further chains, assets, and swaps

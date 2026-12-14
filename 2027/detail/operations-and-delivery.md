@@ -7,6 +7,8 @@
 | Role | Responsibility or contribution |
 | --- | --- |
 | H2 team | Agent application, reference service, task and pricing, asset/payment method, testnet hosting, Head operation, and evaluation; define the PoC scope by M2 |
+| H3 team | Explorer extension, operator metadata, shared client, reference workflow, testnet deployments, and evaluation of usability and trust understanding |
+| H4/H5 team | Wallet engineering and evaluation within H4; maintainer coordination, operator guidance, and feedback within H5 |
 | External service provider (optional) | Help select a realistic task, supply a service endpoint, or contribute integration and evaluation feedback |
 | Wallet maintainer | Agreed interface, supported browser, review slot, release route, and integration responsibilities |
 | Target-chain collaborator | Settlement and signing review; pilot operation and liquidity arrangements if H1 proceeds |
@@ -18,9 +20,10 @@
   is not automatically a customer or liquidity provider.
 - Publish evidence and a decision for each [M2 condition](../05-delivery-plan.md#m2-decisions).
   H2's PoC and testnet evaluation proceed with the team's reference service;
-  optional external contributions are agreed separately. A missing wallet agreement
-  holds wallet-specific work while the shared client continues. H1 requires its
-  own feasibility decision before implementation.
+  optional external contributions are agreed separately. Wallet-specific work
+  requires a maintainer agreement and capacity within H4/H5 alongside their
+  other commitments. H3's explorer and reference client proceed independently.
+  H1 requires its own feasibility decision before implementation.
 - Shared test endpoints need an owner, data policy, and end date. Supply a local
   test setup for developers who cannot use the endpoint.
 
@@ -33,12 +36,23 @@
   time to reveal the secret allow for closure, contestation, settlement, and chain
   confirmation times under the documented recovery assumptions.
 - H2/H3 review covers signing authority, budget accounting, client permissions,
-  proof verification, duplicate payments, and recovery.
+  proof verification, duplicate payments, and recovery. Include H3's metadata
+  authentication, identity bindings, stale or misleading listings, changed
+  endpoints, and the distinction between service reachability and Head progress.
+- Review H4's wallet integration for balance presentation, signing consent,
+  evidence handling, pending movements, and withdrawal.
 - Publish reproducible results for H2's spending and recovery acceptance checks:
   concurrent requests, duplicate requests, restarts with pending payments,
   stopping new spending, and withdrawal of remaining funds.
 - Resolve blocking review findings before software releases and H1's pilot.
 - Rehearse budget revocation, client disconnection, operator outage, and withdrawal.
+- Evaluate H3 on two separately configured testnet deployments. Record the
+  actual ownership of operator keys, including team-controlled deployments.
+  Check whether users understand operator responsibilities and their own
+  recovery powers as well as completing the discovery-to-withdrawal journey.
+- Share early sessions and participant recruitment with wallet evaluation where
+  useful. Report H3 reference-client and H4/H5 wallet outcomes separately;
+  successful reference-client tests do not establish a released wallet integration.
 - Complete H2's testnet evaluation by M9. Start H1's pilot early in M8, preserving
   its four-week testnet window and settlement time before M9 ends.
 - If delayed, report the missed evidence target. Do not skip review or assume unfunded support.
@@ -47,6 +61,9 @@
 
 - Review the backlog with builders and operators. Prioritise funds, recovery,
   compatibility, and blocked integrations.
+- Track core maintenance and wallet engineering separately within H4's allocation.
+  Track wallet and operator coordination under H5; charge H3's discovery and
+  client implementation to H3 once.
 - Publish supported node, Cardano, API, and script versions.
 - Document backups, restore procedures, and when an upgrade requires closing Heads.
 - Use the existing private [security reporting process](https://github.com/cardano-scaling/hydra/security/policy).
@@ -87,7 +104,8 @@
 ## Continuation
 
 - By M6, propose maintainers, supported versions, costs, and funding sources
-  for the core, backend, adapter, client library, and examples.
+  for the core, backend, adapter, explorer extension, metadata publication,
+  client library, wallet integration, and examples.
 - Show the extra cost of maintaining the second chain separately.
 - By M9, fund continued test deployment operation or complete withdrawal and closure.
   Publish support end dates for unfunded components.

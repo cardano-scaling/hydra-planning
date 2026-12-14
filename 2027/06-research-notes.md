@@ -20,10 +20,15 @@ commitment to participate in this programme.
 - **x402:** [Cardano scheme](https://github.com/coinbase/x402/blob/0e6e8c55d86b4f14234fb6e49a4052074fb93e57/specs/schemes/exact/scheme_exact_cardano.md)
   targets L1. Hydra needs distinct Head identity and confirmation evidence.
 - **Wallets:** [recognition draft](https://github.com/skoniog/CIPs/blob/e478b64544f8b116601b3562e1b5309eb9728527/CIP-hydra-head-utxo-recognition/README.md)
-  is a starting point. Recognition and transaction signing need separate work.
+  is a starting point for H4/H5. Recognition and transaction signing need
+  separate work, using H3's shared client and verification code.
 - **Delegation:** [existing demo](https://github.com/cardano-scaling/hydra/blob/168acbf347ab68138897a26c64be81a442e536ef/delegated-demo/README.md)
   lets external users fund, transact, and withdraw with their own keys.
-  The proposed addition is a reusable, tested client and wallet workflow.
+  H3 adds discovery, operator and trust information, and an evaluated client journey.
+- **Discovery:** [Hydra explorer](https://github.com/cardano-scaling/hydra-explorer)
+  aggregates chain observations; its [client API](https://github.com/cardano-scaling/hydra-explorer/blob/master/api/client-api.yaml)
+  exposes Head state and participant information. H3 adds opt-in service listings,
+  authenticated operator metadata, and a handoff to the reference client.
 - **Trust model:** [delegated topology](https://github.com/cardano-scaling/hydra/blob/168acbf347ab68138897a26c64be81a442e536ef/docs/topologies/delegated-head/index.md)
   separates spending keys from operator keys. Progress and dispute handling
   still depend on operators.

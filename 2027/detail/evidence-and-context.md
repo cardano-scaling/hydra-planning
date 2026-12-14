@@ -62,6 +62,8 @@ version and workload, not as forecasts for the proposed application.
 - A measured chain choice, affordable recovery, and a credible port estimate.
 - A recurring task and a service the team can implement for H2's PoC, with
   evaluation requirements defined by M2. Provider collaboration is optional.
-- A wallet delivery agreement and release commitments meeting the
+- An H3 metadata and authentication design that fits the explorer, and evidence
+  that users understand operator responsibilities and their own recovery powers.
+- An H4/H5 wallet delivery agreement, capacity estimate, and release commitments meeting the
   [M2 conditions](../05-delivery-plan.md#m2-decisions).
 - Complete task costs, recovery results, and feedback on the usefulness of the PoC.
