@@ -60,6 +60,8 @@ version and workload, not as forecasts for the proposed application.
 ## Evidence still needed
 
 - A measured chain choice, affordable recovery, and a credible port estimate.
-- A recurring paid task, application and wallet delivery agreements, and release commitments
-  meeting the [M2 conditions](../05-delivery-plan.md#m2-decisions).
-- Complete task costs, repeat use, and willingness to continue after support ends.
+- A recurring task and a service the team can implement for H2's PoC, with
+  evaluation requirements defined by M2. Provider collaboration is optional.
+- A wallet delivery agreement and release commitments meeting the
+  [M2 conditions](../05-delivery-plan.md#m2-decisions).
+- Complete task costs, recovery results, and feedback on the usefulness of the PoC.

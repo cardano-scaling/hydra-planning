@@ -10,8 +10,9 @@ delivery to improve integration and support further adoption.
 - **[H1. Multi-chain](01-multi-chain.md):** Implement the Hydra protocol on an
   additional blockchain; drive the protocol with the same hydra-node codebase;
   perform a multi-chain swap.
-- **[H2. Agent payments](02-agentic-applications.md):** one application using
-  x402, the HTTP payment standard. Users approve a spending budget once.
+- **[H2. Agent payments](02-agentic-applications.md):** build and evaluate an
+  agent payment PoC using x402, with a reference service and optional provider
+  collaboration. Users approve a spending budget once.
 - **[H3. Delegated Head access](03-wallet-integration.md#delegated-head-access):**
   users sign and submit transactions. Operators run the Head and sign snapshots.
 - **[H3. Wallet integration](03-wallet-integration.md):** one existing Cardano
@@ -45,8 +46,9 @@ See the [evidence notes](detail/evidence-and-context.md) for sources and limits.
 ## Planning
 
 - H2 and H3 use Cardano. They can proceed independently of H1.
-- External application and wallet releases depend on the
-  [month-2 conditions](05-delivery-plan.md#m2-decisions).
+- H2's PoC and testnet evaluation are delivered by the team. Provider collaboration
+  is optional.
+- The wallet release depends on the [month-2 conditions](05-delivery-plan.md#m2-decisions).
 - The new chain stays on testnets.
 - See the [delivery plan](05-delivery-plan.md) for milestones, budget, and targets.
 - See the [source notes](06-research-notes.md) for existing work to build on.

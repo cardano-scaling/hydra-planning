@@ -27,3 +27,20 @@ commitment to participate in this programme.
 - **Trust model:** [delegated topology](https://github.com/cardano-scaling/hydra/blob/168acbf347ab68138897a26c64be81a442e536ef/docs/topologies/delegated-head/index.md)
   separates spending keys from operator keys. Progress and dispute handling
   still depend on operators.
+
+## Further research on agent payments
+
+These topics are for later work, outside the funded H2 PoC and its acceptance criteria.
+
+- Route agent payments between two Cardano Heads using the
+  [existing router](https://github.com/cardano-scaling/hydra-lightning-router).
+  This needs liquidity and application integration, but is independent of H1's
+  additional-chain implementation.
+- Explore x402 [batch settlement](https://github.com/coinbase/x402/blob/0e6e8c55d86b4f14234fb6e49a4052074fb93e57/specs/schemes/batch-settlement/scheme_batch_settlement.md)
+  for deferred redemption, with a separate Hydra design.
+- Consider [AP2 authorisation](https://ap2-protocol.org/) and
+  [MPP sessions](https://github.com/tempoxyz/mpp-specs) as design references for
+  future integrations.
+- Explore combining cross-chain funding with an agent payment. Such a flow must
+  bind the quote, recipient, and service request; possession of a swap secret alone
+  is not payment evidence.

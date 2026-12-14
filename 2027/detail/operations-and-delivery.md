@@ -2,27 +2,29 @@
 
 [Delivery plan](../05-delivery-plan.md) · [Maintenance outline](../04-maintenance-and-community.md) · [Detail index](README.md)
 
-## Partner agreements
+## Delivery responsibilities
 
-| Partner | Contribution to establish by M2 |
+| Role | Responsibility or contribution |
 | --- | --- |
-| Paid-service application | Real task, service API, pricing, asset/payment method, integration owner, recruitment route, and funded trial operation |
+| H2 team | Agent application, reference service, task and pricing, asset/payment method, testnet hosting, Head operation, and evaluation; define the PoC scope by M2 |
+| External service provider (optional) | Help select a realistic task, supply a service endpoint, or contribute integration and evaluation feedback |
 | Wallet maintainer | Agreed interface, supported browser, review slot, release route, and integration responsibilities |
 | Target-chain collaborator | Settlement and signing review; pilot operation and liquidity arrangements if H1 proceeds |
 | Head operators | Snapshot signing, monitoring, outage response, L1 fee reserves, and closure duties |
 
-- Partner agreements are not yet confirmed. Cited projects provide technical
+- External agreements are not yet confirmed. Cited projects provide technical
   evidence without implying participation. One organisation may fill several roles.
 - Confirm who supplies each deployment and its funding. A technical reviewer
   is not automatically a customer or liquidity provider.
 - Publish evidence and a decision for each [M2 condition](../05-delivery-plan.md#m2-decisions).
-  Missing application or wallet agreements stop the corresponding integration
-  work; only agreed milestones for reusable software continue. H1 requires its own
-  feasibility decision before implementation.
+  H2's PoC and testnet evaluation proceed with the team's reference service;
+  optional external contributions are agreed separately. A missing wallet agreement
+  holds wallet-specific work while the shared client continues. H1 requires its
+  own feasibility decision before implementation.
 - Shared test endpoints need an owner, data policy, and end date. Supply a local
   test setup for developers who cannot use the endpoint.
 
-## Review and trial readiness
+## Review and evaluation readiness
 
 - Book reviewers in M1–2 for M6–7. Include implementation fixes in the engineering budget.
 - H1 review covers settlement contracts, node integration, and swap claims and
@@ -32,11 +34,13 @@
   confirmation times under the documented recovery assumptions.
 - H2/H3 review covers signing authority, budget accounting, client permissions,
   proof verification, duplicate payments, and recovery.
-- Before mainnet: resolve blocking findings, agree per-user and total funding
-  caps, obtain user consent, and fund L1 recovery fees.
+- Publish reproducible results for H2's spending and recovery acceptance checks:
+  concurrent requests, duplicate requests, restarts with pending payments,
+  stopping new spending, and withdrawal of remaining funds.
+- Resolve blocking review findings before software releases and H1's pilot.
 - Rehearse budget revocation, client disconnection, operator outage, and withdrawal.
-- Start trials early in M8. Preserve the four-week cross-chain and six-week
-  application evidence windows, plus settlement time before M9 ends.
+- Complete H2's testnet evaluation by M9. Start H1's pilot early in M8, preserving
+  its four-week testnet window and settlement time before M9 ends.
 - If delayed, report the missed evidence target. Do not skip review or assume unfunded support.
 
 ## Maintenance practice
@@ -55,24 +59,28 @@
   New ledgers and contracts need their own coverage.
   [Formalisation scope](https://github.com/cardano-scaling/hydra/blob/168acbf347ab68138897a26c64be81a442e536ef/docs/docs/dev/agda.md).
 
-## Adoption evidence
+## Evaluation and adoption evidence
 
 - Baseline existing use in M1, using the prior programme's outcome report when
   available. Its close-out remains a 2026 obligation. Keep unknown or unverified
   adoption figures explicit.
-- Accept software delivery, external integration, and trial results as separate
-  milestones. An external integration needs its own owner and released client
-  code using the new payment and recovery interface. Report partial work separately.
-- Count repeat users through a consenting cohort, not wallet addresses.
+- Accept software delivery, H2's PoC and evaluation, external integration, and
+  pilot results separately. H2 includes the team's application and reference
+  service. Record any external service integration as an additional outcome,
+  identifying its owner and use of the payment and recovery interface.
 - Separate team tests, grants, and subsidies from independent paid use.
-- Compare the same service task on Hydra, Cardano L1, and the partner's current
-  method, including prepaid credits or batching where relevant.
-- Agree task cost and responsiveness requirements by M2, before the trial.
+- Compare the same service task on Hydra, Cardano L1, and a relevant alternative
+  such as prepaid credits or batching. Include a collaborator's current method
+  where available.
+- Set task cost and responsiveness requirements by M2, before evaluation.
 - Include setup effort, locked funds, fees, hosting, signing, agent costs,
   service price, support hours, failed tasks, and refunds.
-- Treat the ten repeat users as an early validation cohort. Report whether the
-  measured cost or responsiveness justifies Head funding, operation, and recovery
-  against the M2 requirements, and whether the partner will continue at that cost.
+- Separate service and model costs from payment fees and Head operation. Compare
+  short and longer sessions, including setup and withdrawal. Estimate whether,
+  and after how many requests, Hydra becomes cheaper than each alternative;
+  state assumptions and report if no such point is found.
+- Report whether the measured cost or responsiveness justifies Head funding,
+  operation, and recovery against the M2 requirements.
 - Recommend continuation, changes, or stopping at M9. Record the reusable
   outputs separately from adoption results.
 
@@ -81,5 +89,5 @@
 - By M6, propose maintainers, supported versions, costs, and funding sources
   for the core, backend, adapter, client library, and examples.
 - Show the extra cost of maintaining the second chain separately.
-- By M9, fund continued trial operation or complete withdrawal and closure.
+- By M9, fund continued test deployment operation or complete withdrawal and closure.
   Publish support end dates for unfunded components.

@@ -11,7 +11,7 @@ deployments and the new integrations in this proposal.
 
 H5 supports adoption through developer assistance, examples, events, and public
 progress reports. It includes seeking application, wallet, and target-chain
-collaborators, helping agreed integrations reach release or trial, and identifying
+collaborators, helping agreed integrations reach release or evaluation, and identifying
 maintainers and operating responsibilities for continued use after the programme.
 
 ## H4 Maintenance
@@ -25,10 +25,11 @@ maintainers and operating responsibilities for continued use after the programme
 
 ## H5 Community building
 
-- Seek application, wallet, and target-chain delivery arrangements in M1–2.
-  Report which [conditions](05-delivery-plan.md#m2-decisions) are met.
-- Support integrations that pass their respective conditions, including the
-  external application trial, wallet release, and target-chain collaboration.
+- Seek feedback and optional provider collaboration for H2's PoC. Establish
+  wallet and target-chain delivery arrangements in M1–2 and report which
+  [conditions](05-delivery-plan.md#m2-decisions) are met.
+- Support H2's PoC evaluation and any agreed provider integration, alongside
+  wallet and target-chain work that passes its conditions.
 - Publish client examples, a local test setup, and operator guidance.
 - Hold four office hours, one workshop, and one public presentation.
 - Publish nine monthly progress reports.
@@ -37,6 +38,6 @@ maintainers and operating responsibilities for continued use after the programme
 ## Continued operation
 
 - Name maintainers and estimate ongoing costs for each component.
-- For trials that proceed, application partners own hosting, operator
-  coordination, and trial funds.
+- The team owns H2's PoC hosting, reference service, Head operation, and evaluation.
+  An external collaborator may take on an agreed role.
 - Fund continued operation or complete withdrawal and closure before support ends.
